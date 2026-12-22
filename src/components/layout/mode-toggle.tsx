@@ -12,7 +12,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// Bouton « mode clair / sombre » de shadcn/ui (next-themes)
 export function ModeToggle() {
   const t = useTranslations("theme");
   const { theme, setTheme } = useTheme();

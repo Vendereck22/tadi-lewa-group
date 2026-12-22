@@ -14,7 +14,6 @@ const sizes = {
   lg: "size-14 [&_svg]:size-6",
 };
 
-// Pastille ronde bleu marine (ou bleu clair) qui contient une icône lucide
 export function IconCircle({ icon: Icon, variant = "solid", size = "md", className }: Props) {
   return (
     <span
@@ -26,7 +25,7 @@ export function IconCircle({ icon: Icon, variant = "solid", size = "md", classNa
         className,
       )}
     >
-      {/* text-current : garde la couleur de la pastille même dans un DropdownMenu (qui grise les icônes) */}
+      {/* text-current : sinon un DropdownMenu grise l'icône */}
       <Icon strokeWidth={2} className="text-current" />
     </span>
   );

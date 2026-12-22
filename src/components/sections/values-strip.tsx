@@ -14,7 +14,6 @@ export function ValuesStrip() {
   const t = useTranslations("values");
 
   return (
-    // Chevauche le bas du Hero (image de fond) pour faire la transition avec la suite
     <section aria-label={t("label")} className="container-site relative z-10 -mt-14 md:-mt-16">
       <div className="rounded-3xl shadow-[0_14px_40px_rgba(10,42,102,0.08)]">
         <DividedRow

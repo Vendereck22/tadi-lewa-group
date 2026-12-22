@@ -14,10 +14,14 @@ import { TeamPreview } from "@/components/sections/team-preview";
 import { ValuesStrip } from "@/components/sections/values-strip";
 import { VisionSection } from "@/components/sections/vision-section";
 import { CtaBand } from "@/components/shared/cta-band";
+import { getGallery } from "@/lib/galleries";
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale);
+  const [entrepreneurs, realisations] = use(
+    Promise.all([getGallery("ENTREPRENEURS", locale), getGallery("REALISATIONS", locale)]),
+  );
   const t = useTranslations("cta.home");
 
   return (
@@ -28,9 +32,9 @@ export default function Home({ params }: PageProps<"/[locale]">) {
       <StatsBand />
       <VisionSection />
       <ExploreGrid />
-      <EntrepreneursGallery />
+      <EntrepreneursGallery photos={entrepreneurs} />
       <TeamPreview />
-      <RealisationsGallery />
+      <RealisationsGallery photos={realisations} />
       <PartnersSection />
       <NewsSection />
       <CtaBand

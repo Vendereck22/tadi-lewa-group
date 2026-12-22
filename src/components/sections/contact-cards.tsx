@@ -1,18 +1,18 @@
 import { Clock, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
 import { IconCircle } from "@/components/shared/icon-circle";
 import { InlineLink } from "@/components/shared/inline-link";
 import { Card } from "@/components/ui/card";
-import { contactInfo, telHref } from "@/lib/data/site";
+import { telHref } from "@/lib/data/site";
+import { getContact } from "@/lib/settings";
 
 type Item = { icon: LucideIcon; title: string; content: React.ReactNode };
 
-// Cartes de coordonnées : adresse, téléphone, email, horaires
 export function ContactCards() {
   const t = useTranslations("contactInfo");
   const tp = useTranslations("contactPage");
-  const addressLines = t.raw("addressLines") as string[];
-  const hoursLines = t.raw("hoursLines") as string[];
+  const contact = use(getContact(useLocale()));
 
   const items: Item[] = [
     {
@@ -20,8 +20,8 @@ export function ContactCards() {
       title: t("address"),
       content: (
         <address className="not-italic">
-          {addressLines.map((line) => (
-            <span key={line} className="block">
+          {contact.address.map((line, index) => (
+            <span key={index} className="block">
               {line}
             </span>
           ))}
@@ -31,7 +31,7 @@ export function ContactCards() {
     {
       icon: Phone,
       title: t("phone"),
-      content: contactInfo.phones.map((phone) => (
+      content: contact.phones.map((phone) => (
         <InlineLink key={phone} href={telHref(phone)} className="flex whitespace-nowrap">
           {phone}
         </InlineLink>
@@ -41,16 +41,16 @@ export function ContactCards() {
       icon: Mail,
       title: t("email"),
       content: (
-        <InlineLink href={`mailto:${contactInfo.email}`} className="break-all">
-          {contactInfo.email}
+        <InlineLink href={`mailto:${contact.email}`} className="break-all">
+          {contact.email}
         </InlineLink>
       ),
     },
     {
       icon: Clock,
       title: t("openingHours"),
-      content: hoursLines.map((line) => (
-        <span key={line} className="block">
+      content: contact.hours.map((line, index) => (
+        <span key={index} className="block">
           {line}
         </span>
       )),

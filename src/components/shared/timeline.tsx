@@ -9,7 +9,6 @@ export type TimelineItem = {
   text: string;
 };
 
-// Frise verticale : un trait bleu clair, une pastille marine par étape
 export function Timeline({ items }: { items: TimelineItem[] }) {
   return (
     <div className="relative">

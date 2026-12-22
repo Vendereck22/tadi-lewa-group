@@ -9,6 +9,8 @@ import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { travelOffers } from "@/lib/data/travel";
+import { getGallery } from "@/lib/galleries";
+import { getPagePhotos } from "@/lib/page-photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/voyages">): Promise<Metadata> {
   const { locale } = await params;
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/voyages"
 export default function VoyagesPage({ params }: PageProps<"/[locale]/voyages">) {
   const { locale } = use(params);
   setRequestLocale(locale);
+  const [photos, gallery] = use(Promise.all([getPagePhotos(locale), getGallery("VOYAGES", locale)]));
   const t = useTranslations("travelPage");
 
   return (
@@ -31,9 +34,8 @@ export default function VoyagesPage({ params }: PageProps<"/[locale]/voyages">) 
           </>
         }
         description={t("header.description")}
-        image={{ src: "/Images/equipe-portraits/equipe-portraits-02.jpeg", alt: t("header.imageAlt") }}
+        image={photos.travelHeader}
       >
-        {/* Raccourcis vers les trois formules */}
         <nav aria-label={t("header.anchorsLabel")} className="mt-7">
           <ul className="flex flex-wrap gap-2.5">
             {travelOffers.map((offer) => (
@@ -53,7 +55,7 @@ export default function VoyagesPage({ params }: PageProps<"/[locale]/voyages">) 
       </PageHeader>
       <TravelOffers />
       <TravelSteps />
-      <TravelGallery />
+      <TravelGallery photos={gallery} />
       <CtaBand title={t("cta.title")} description={t("cta.description")} ctaLabel={t("cta.button")} />
     </main>
   );

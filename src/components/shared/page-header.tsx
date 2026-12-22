@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { PagePhoto } from "@/components/shared/page-photo";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -9,6 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Link } from "@/i18n/navigation";
+import type { PagePhoto as Photo } from "@/lib/data/page-photos";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -16,13 +17,11 @@ type Props = {
   crumb: string;
   title: React.ReactNode;
   description: string;
-  image?: { src: string; alt: string };
+  image?: Photo;
   /** Contenu sous le sous-titre (pilules d'ancres de la page Services…) */
   children?: React.ReactNode;
 };
 
-// Bandeau bg-muted en haut des pages intérieures : fil d'Ariane, H1, sous-titre, photo.
-// Sans image, le contenu est centré (page Actualités).
 export function PageHeader({ crumb, title, description, image, children }: Props) {
   const t = useTranslations("common");
 
@@ -58,14 +57,7 @@ export function PageHeader({ crumb, title, description, image, children }: Props
 
         {image && (
           <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              preload
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
-            />
+            <PagePhoto photo={image} preload sizes="(min-width: 1024px) 560px, 100vw" />
           </div>
         )}
       </div>

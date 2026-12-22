@@ -1,64 +1,75 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { LogoImage } from "@/components/shared/logo-image";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { partners, type Partner } from "@/lib/data/partners";
 import { appointmentHref } from "@/lib/data/site";
+import { getPartners, type Partner } from "@/lib/partners";
 import { cn } from "@/lib/utils";
 
-// Fondu sur les bords de la piste, pour que les logos apparaissent et disparaissent en douceur
 const fadeEdges =
   "[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]";
 
-// Tuile de logo : fond blanc, ou couleur d'origine du logo (noir, orange…) pour un rendu continu
+/** Moins de logos : une ligne qui défile laisserait un vide sur un grand écran */
+const MIN_PER_ROW = 10;
+
+// Chargement immédiat : les logos entrent par le côté pendant le défilement.
 function PartnerLogo({ partner }: { partner: Partner }) {
+  const { logo, logoDark, width, height } = partner;
+  const image = { logo, logoDark, width, height, loading: "eager" as const };
+
+  if (partner.nameColor) {
+    return (
+      <div className="flex h-16 shrink-0 items-center gap-2.5 md:h-20">
+        <LogoImage {...image} alt="" className="h-full w-auto" />
+        <span
+          style={{ "--name-color": partner.nameColor } as React.CSSProperties}
+          className="font-heading text-lg font-extrabold tracking-tight text-(--name-color) md:text-xl dark:text-white"
+        >
+          {partner.name}
+        </span>
+      </div>
+    );
+  }
+
   return (
-    <div
-      style={{ backgroundColor: partner.background ?? "#ffffff" }}
-      className="relative h-20 w-40 shrink-0 overflow-hidden rounded-2xl border border-black/5 shadow-[0_4px_16px_rgb(10_42_102/0.06)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgb(10_42_102/0.12)] md:h-24 md:w-48 dark:border-white/10"
-    >
-      {partner.nameColor ? (
-        // Symbole seul : le nom est écrit à côté pour rester reconnaissable
-        <div className="flex h-full items-center justify-center gap-2.5 px-4">
-          <Image
-            src={partner.logo}
-            alt=""
-            width={partner.width}
-            height={partner.height}
-            loading="eager"
-            className="h-9 w-auto md:h-11"
-          />
-          <span
-            style={{ color: partner.nameColor }}
-            className="font-heading text-lg font-extrabold tracking-tight md:text-xl"
-          >
-            {partner.name}
-          </span>
-        </div>
-      ) : (
-        <Image
-          src={partner.logo}
-          alt={partner.name}
-          fill
-          sizes="(min-width: 768px) 192px, 160px"
-          // Les tuiles arrivent par le côté en défilant : chargées d'avance pour ne jamais apparaître vides
-          loading="eager"
-          className="object-contain p-2"
-        />
-      )}
-    </div>
+    <LogoImage
+      {...image}
+      alt={partner.name}
+      sizes="(min-width: 768px) 240px, 192px"
+      className="h-16 w-auto shrink-0 md:h-20"
+    />
   );
 }
 
-// Une rangée qui défile en continu : la liste est rendue deux fois pour boucler sans saut
+/** `duplicate` : copie d'une liste qui défile, hors du parcours au clavier */
+function PartnerItem({ partner, duplicate }: { partner: Partner; duplicate?: boolean }) {
+  return (
+    <li>
+      {partner.website ? (
+        <a
+          href={partner.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={duplicate ? -1 : undefined}
+          className="block rounded-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <PartnerLogo partner={partner} />
+        </a>
+      ) : (
+        <PartnerLogo partner={partner} />
+      )}
+    </li>
+  );
+}
+
 function MarqueeRow({ items, reverse, label }: { items: Partner[]; reverse?: boolean; label?: string }) {
   return (
     <div className={cn("overflow-hidden", fadeEdges)}>
       <div
         className={cn(
-          "flex w-max gap-4 hover:[animation-play-state:paused] md:gap-5",
+          "flex w-max hover:[animation-play-state:paused]",
           reverse ? "animate-marquee-reverse" : "animate-marquee",
         )}
       >
@@ -67,12 +78,11 @@ function MarqueeRow({ items, reverse, label }: { items: Partner[]; reverse?: boo
             key={copy}
             aria-label={copy === 0 ? label : undefined}
             aria-hidden={copy === 1 ? true : undefined}
-            className="flex gap-4 md:gap-5"
+            // Liste dupliquée ; padding droit = gap pour que -50 % tombe pile au début de la copie
+            className="flex items-center gap-10 pr-10 md:gap-14 md:pr-14"
           >
             {items.map((partner) => (
-              <li key={partner.name}>
-                <PartnerLogo partner={partner} />
-              </li>
+              <PartnerItem key={partner.id} partner={partner} duplicate={copy === 1} />
             ))}
           </ul>
         ))}
@@ -81,9 +91,14 @@ function MarqueeRow({ items, reverse, label }: { items: Partner[]; reverse?: boo
   );
 }
 
-export function PartnersSection() {
-  const t = useTranslations("partnersSection");
+export async function PartnersSection() {
+  const t = await getTranslations("partnersSection");
+  const partners = await getPartners();
+  if (partners.length === 0) return null;
+
   const half = Math.ceil(partners.length / 2);
+  const rows = partners.length >= MIN_PER_ROW * 2 ? [partners.slice(0, half), partners.slice(half)] : [partners];
+  const scrolls = partners.length >= MIN_PER_ROW;
 
   return (
     <section aria-labelledby="partenaires-titre" className="py-16 md:py-24">
@@ -97,19 +112,22 @@ export function PartnersSection() {
         />
       </div>
 
-      {/* Deux rangées en sens opposés ; en mouvement réduit, une grille fixe les remplace */}
-      <div className="mt-10 space-y-4 md:mt-14 md:space-y-5 motion-reduce:hidden">
-        <MarqueeRow items={partners.slice(0, half)} label={t("listLabel")} />
-        <MarqueeRow items={partners.slice(half)} reverse label={t("listLabel")} />
-      </div>
+      {scrolls && (
+        <div className="mt-10 space-y-6 md:mt-14 md:space-y-8 motion-reduce:hidden">
+          {rows.map((items, index) => (
+            <MarqueeRow key={index} items={items} reverse={index === 1} label={t("listLabel")} />
+          ))}
+        </div>
+      )}
       <ul
         aria-label={t("listLabel")}
-        className="container-site mt-10 hidden flex-wrap justify-center gap-4 motion-reduce:flex"
+        className={cn(
+          "container-site mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:mt-14",
+          scrolls && "hidden motion-reduce:flex",
+        )}
       >
         {partners.map((partner) => (
-          <li key={partner.name}>
-            <PartnerLogo partner={partner} />
-          </li>
+          <PartnerItem key={partner.id} partner={partner} />
         ))}
       </ul>
 

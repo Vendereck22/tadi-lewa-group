@@ -6,7 +6,7 @@ import { AppointmentForm } from "@/components/sections/appointment-form";
 import { ContactAside } from "@/components/sections/contact-aside";
 import { ContactCards } from "@/components/sections/contact-cards";
 import { PageHeader } from "@/components/shared/page-header";
-import { photos } from "@/lib/data/images";
+import { getPagePhotos } from "@/lib/page-photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
 export default function ContactPage({ params }: PageProps<"/[locale]/contact">) {
   const { locale } = use(params);
   setRequestLocale(locale);
+  const photos = use(getPagePhotos(locale));
   const t = useTranslations("contactPage.header");
-  const ti = useTranslations("images");
 
   return (
     <main>
@@ -30,7 +30,7 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
           </>
         }
         description={t("description")}
-        image={{ src: photos.contactHeader.src, alt: ti("contactHeader") }}
+        image={photos.contactHeader}
       />
       <ContactCards />
       <section className="container-site grid items-start gap-6 py-12 md:py-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">

@@ -3,7 +3,6 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Timeline, type TimelineItem } from "@/components/shared/timeline";
 import { formatShortDate } from "@/lib/data/news";
 
-// Étapes du parcours (textes traduits : « about.history.items.<clé> »)
 const milestones: { key: string; date?: string; upcoming?: boolean }[] = [
   { key: "creation" },
   { key: "madeInCongo", date: "2026-01-16" },

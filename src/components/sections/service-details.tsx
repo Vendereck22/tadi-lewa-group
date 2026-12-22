@@ -1,20 +1,20 @@
-import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
 import { IconCircle } from "@/components/shared/icon-circle";
+import { PagePhoto } from "@/components/shared/page-photo";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { photos } from "@/lib/data/images";
 import { services } from "@/lib/data/services";
 import { appointmentHref } from "@/lib/data/site";
+import { getPagePhotos } from "@/lib/page-photos";
 import { cn } from "@/lib/utils";
 
-// Les 3 services détaillés, texte et photo en alternance
 export function ServiceDetails() {
   const t = useTranslations("services");
   const tp = useTranslations("servicesPage");
-  const ti = useTranslations("images");
+  const photos = use(getPagePhotos(useLocale()));
 
   return (
     <div className="container-site space-y-16 py-16 md:space-y-24 md:py-24">
@@ -56,13 +56,7 @@ export function ServiceDetails() {
           </div>
 
           <AspectRatio ratio={4 / 3} className="overflow-hidden">
-            <Image
-              src={photos[service.image].src}
-              alt={ti(service.image)}
-              fill
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
-            />
+            <PagePhoto photo={photos[service.image]} sizes="(min-width: 1024px) 560px, 100vw" />
           </AspectRatio>
         </section>
       ))}

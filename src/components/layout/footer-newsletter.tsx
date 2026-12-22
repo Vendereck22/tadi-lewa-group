@@ -3,15 +3,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { HoneypotField } from "@/components/shared/honeypot-field";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { subscribeNewsletter } from "@/lib/actions/newsletter";
 import { newsletterSchema, type NewsletterValues } from "@/lib/schemas/contact";
 
-// Inscription à la newsletter, version compacte du pied de page (même action que la page Actualités)
 export function FooterNewsletter() {
   const t = useTranslations("newsletter");
   const tf = useTranslations("form.errors");
@@ -33,21 +33,28 @@ export function FooterNewsletter() {
 
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="mt-5">
+      <HoneypotField control={form.control} name="website" />
       <Field data-invalid={!!error} className="gap-2">
         <FieldLabel htmlFor="footer-newsletter-email" className="sr-only">
           {t("label")}
         </FieldLabel>
-        {/* Côte à côte seulement si la colonne est assez large (container query), sinon empilés */}
         <div className="@container">
           <div className="flex flex-col gap-2.5 @[22rem]:flex-row">
-            <Input
-              {...form.register("email")}
-              id="footer-newsletter-email"
-              type="email"
-              autoComplete="email"
-              placeholder={t("placeholder")}
-              aria-invalid={!!error}
-              className="h-11 rounded-lg border-white/25 @[22rem]:flex-1 bg-white/5 px-4 text-base text-white placeholder:text-white/55 focus-visible:border-white/60 focus-visible:ring-white/20 md:text-[15px] dark:bg-white/5"
+            {/* Controller et non register : voir newsletter-section.tsx */}
+            <Controller
+              name="email"
+              control={form.control}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  id="footer-newsletter-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder={t("placeholder")}
+                  aria-invalid={!!error}
+                  className="h-11 rounded-lg border-white/25 @[22rem]:flex-1 bg-white/5 px-4 text-base text-white placeholder:text-white/55 focus-visible:border-white/60 focus-visible:ring-white/20 md:text-[15px] dark:bg-white/5"
+                />
+              )}
             />
             <Button
               type="submit"

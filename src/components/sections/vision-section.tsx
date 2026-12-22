@@ -1,24 +1,22 @@
-import Image from "next/image";
 import { Check } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
+import { PagePhoto } from "@/components/shared/page-photo";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { photos } from "@/lib/data/images";
+import { getPagePhotos } from "@/lib/page-photos";
 
 export function VisionSection() {
   const t = useTranslations("vision");
-  const ti = useTranslations("images");
+  const photos = use(getPagePhotos(useLocale()));
   const highlights = t.raw("highlights") as string[];
 
   return (
     <section className="border-y bg-muted py-16 md:py-24">
       <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <AspectRatio ratio={4 / 3} className="overflow-hidden">
-          <Image
-            src={photos.vision.src}
-            alt={ti("vision")}
-            fill
+          <PagePhoto
+            photo={photos.vision}
             sizes="(min-width: 1024px) 560px, 100vw"
-            className="object-cover"
           />
         </AspectRatio>
 

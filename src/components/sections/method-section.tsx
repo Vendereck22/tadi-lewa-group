@@ -2,7 +2,6 @@ import { useTranslations } from "next-intl";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Card } from "@/components/ui/card";
 
-// Textes traduits : « servicesPage.method.steps.<clé> »
 const steps = ["contact", "diagnosis", "plan", "followUp"];
 
 export function MethodSection() {

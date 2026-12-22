@@ -3,10 +3,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CalendarDays, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type HTMLInputAutoCompleteAttribute } from "react";
 import { enUS, fr } from "react-day-picker/locale";
-import { Controller, useForm, type FieldError as FormError } from "react-hook-form";
+import { Controller, useForm, useWatch, type DefaultValues, type FieldError as FormError } from "react-hook-form";
 import { toast } from "sonner";
+import { HoneypotField } from "@/components/shared/honeypot-field";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Card } from "@/components/ui/card";
@@ -30,28 +31,74 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { sendAppointment } from "@/lib/actions/contact";
+import { toIsoDate } from "@/lib/dates";
 import {
   contactProfiles,
   contactSchema,
   contactSubjects,
+  exhibitorNameMax,
+  partnershipTypes,
   type ContactValues,
 } from "@/lib/schemas/contact";
 import { cn } from "@/lib/utils";
 
-const defaultValues: ContactValues = {
-  profil: "entrepreneur",
+// Aucune rubrique cochée d'avance : un oubli classerait la personne dans la mauvaise liste.
+// Champs des trois rubriques réunis : contactSchema ne garde que ceux de la rubrique choisie.
+const defaultValues = {
+  profil: undefined,
   nom: "",
+  postnom: "",
+  prenom: "",
+  entreprise: "",
   telephone: "",
   email: "",
   date: undefined,
-  objet: "accompagnement",
+  objet: "rendez-vous",
+  partenariat: "",
   message: "",
+} as DefaultValues<ContactValues>;
+
+type TextField = {
+  name: "nom" | "postnom" | "prenom" | "entreprise" | "telephone" | "email";
+  /** Clé de traduction ; l'exemple affiché est « form.<label>Placeholder », sauf pour le téléphone */
+  label: "name" | "lastName" | "postName" | "firstName" | "company" | "organization" | "phone" | "email";
+  autoComplete: HTMLInputAutoCompleteAttribute;
+  type?: "tel" | "email";
+  max?: number;
+  optional?: boolean;
+  /** Sur toute la largeur */
+  wide?: boolean;
 };
 
-// Texte toujours en bleu marine : seuls la bordure, le libellé et le message passent en rouge
+const exhibitorFields: TextField[] = [
+  { name: "nom", label: "lastName", autoComplete: "family-name", max: exhibitorNameMax },
+  { name: "postnom", label: "postName", autoComplete: "additional-name", max: exhibitorNameMax, optional: true },
+  { name: "prenom", label: "firstName", autoComplete: "given-name", max: exhibitorNameMax },
+  { name: "telephone", label: "phone", autoComplete: "tel", type: "tel" },
+  { name: "entreprise", label: "company", autoComplete: "organization", max: 100 },
+  { name: "email", label: "email", autoComplete: "email", type: "email" },
+];
+
+const visitorFields: TextField[] = [
+  { name: "nom", label: "name", autoComplete: "name" },
+  { name: "telephone", label: "phone", autoComplete: "tel", type: "tel" },
+  { name: "email", label: "email", autoComplete: "email", type: "email" },
+];
+
+const partnerFields: TextField[] = [
+  { name: "entreprise", label: "organization", autoComplete: "organization", max: 100, wide: true },
+  { name: "nom", label: "name", autoComplete: "name" },
+  { name: "telephone", label: "phone", autoComplete: "tel", type: "tel" },
+  { name: "email", label: "email", autoComplete: "email", type: "email", wide: true },
+];
+
+// Tant qu'aucune rubrique n'est choisie, le formulaire montre les champs de « Autre »
+const textFields = { exposant: exhibitorFields, partenaire: partnerFields, autre: visitorFields };
+
+const sentTexts = { exposant: "exhibitorSentText", partenaire: "messageSentText", autre: "requestSentText" } as const;
+
 const inputClass = "h-12 rounded-md bg-background px-4 text-base text-foreground md:text-[15px]";
 
-// Formulaire de rendez-vous de la page Contact, validé par zod
 export function AppointmentForm() {
   const t = useTranslations("form");
   const tc = useTranslations("common");
@@ -65,14 +112,23 @@ export function AppointmentForm() {
     resolver: zodResolver(contactSchema),
     defaultValues,
   });
+  const profile = useWatch({ control: form.control, name: "profil" }) ?? "autre";
+  const choice =
+    profile === "partenaire"
+      ? { name: "partenariat" as const, label: "partnership", options: partnershipTypes }
+      : { name: "objet" as const, label: "subject", options: contactSubjects };
 
   const errors = (error?: FormError) =>
     error?.message ? [{ message: t(`errors.${error.message}`) }] : undefined;
 
   async function onSubmit(values: ContactValues) {
-    const result = await sendAppointment(values);
+    const result = await sendAppointment(
+      values.profil === "autre" ? { ...values, date: values.date && toIsoDate(values.date) } : values,
+    );
     if (result.ok) {
-      toast.success(t("requestSent"), { description: t("requestSentText") });
+      toast.success(t("requestSent"), {
+        description: t(sentTexts[values.profil]),
+      });
       form.reset(defaultValues);
     } else {
       toast.error(t(`errors.${result.error}`));
@@ -88,22 +144,24 @@ export function AppointmentForm() {
       <p className="mt-2 text-muted-foreground">{tp("formIntro")}</p>
 
       <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="mt-7">
+        <HoneypotField control={form.control} name="website" />
         <FieldGroup className="gap-5">
           <Controller
             name="profil"
             control={form.control}
-            render={({ field }) => (
-              <FieldSet className="gap-3">
-                <FieldLegend variant="label" className="mb-0 font-semibold">
+            render={({ field, fieldState }) => (
+              <FieldSet data-invalid={fieldState.invalid} className="gap-3">
+                <FieldLegend variant="label" className="mb-3 font-semibold">
                   {t("profile")}
                 </FieldLegend>
                 <RadioGroup
                   name={field.name}
-                  value={field.value}
+                  value={field.value ?? ""}
                   onValueChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
                   className="flex flex-wrap gap-2.5"
                 >
-                  {contactProfiles.map((value) => (
+                  {contactProfiles.map((value, index) => (
                     <FieldLabel
                       key={value}
                       htmlFor={`profil-${value}`}
@@ -112,144 +170,118 @@ export function AppointmentForm() {
                         field.value === value && "border-primary bg-secondary",
                       )}
                     >
-                      <RadioGroupItem id={`profil-${value}`} value={value} />
+                      <RadioGroupItem
+                        ref={index === 0 ? field.ref : undefined}
+                        id={`profil-${value}`}
+                        value={value}
+                        aria-invalid={fieldState.invalid}
+                      />
                       {t(`profiles.${value}`)}
                     </FieldLabel>
                   ))}
                 </RadioGroup>
+                {fieldState.invalid && <FieldError errors={errors(fieldState.error)} />}
               </FieldSet>
             )}
           />
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <Controller
-              name="nom"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2">
-                  <FieldLabel htmlFor="rdv-nom" className="font-semibold">
-                    {t("name")}
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="rdv-nom"
-                    autoComplete="name"
-                    placeholder={t("namePlaceholder")}
-                    aria-invalid={fieldState.invalid}
-                    className={inputClass}
-                  />
-                  {fieldState.invalid && <FieldError errors={errors(fieldState.error)} />}
-                </Field>
-              )}
-            />
-            <Controller
-              name="telephone"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2">
-                  <FieldLabel htmlFor="rdv-telephone" className="font-semibold">
-                    {t("phone")}
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="rdv-telephone"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder="+243 ..."
-                    aria-invalid={fieldState.invalid}
-                    className={inputClass}
-                  />
-                  {fieldState.invalid && <FieldError errors={errors(fieldState.error)} />}
-                </Field>
-              )}
-            />
-            <Controller
-              name="email"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2">
-                  <FieldLabel htmlFor="rdv-email" className="font-semibold">
-                    {t("email")}
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    id="rdv-email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder={t("emailPlaceholder")}
-                    aria-invalid={fieldState.invalid}
-                    className={inputClass}
-                  />
-                  {fieldState.invalid && <FieldError errors={errors(fieldState.error)} />}
-                </Field>
-              )}
-            />
-            <Controller
-              name="date"
-              control={form.control}
-              render={({ field }) => (
-                <Field className="gap-2">
-                  <FieldLabel htmlFor="rdv-date" className="font-semibold">
-                    {t("date")}
-                  </FieldLabel>
-                  <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
-                    <PopoverTrigger asChild>
-                      <Button
-                        id="rdv-date"
-                        type="button"
-                        variant="outline"
-                        className={cn(
-                          inputClass,
-                          "w-full justify-between rounded-md border-input font-normal shadow-none hover:bg-background",
-                          !field.value && "text-muted-foreground",
-                        )}
-                      >
-                        <span className="truncate">
-                          {field.value ? dateFormatter.format(field.value) : t("datePlaceholder")}
-                        </span>
-                        <CalendarDays aria-hidden="true" className="text-muted-foreground" />
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto overflow-hidden p-0" align="start">
-                      {/* Pas de date passée, ni le dimanche (fermé) */}
-                      <Calendar
-                        mode="single"
-                        locale={locale === "en" ? enUS : fr}
-                        selected={field.value}
-                        onSelect={(date) => {
-                          field.onChange(date);
-                          setCalendarOpen(false);
-                        }}
-                        disabled={[{ before: new Date() }, { dayOfWeek: [0] }]}
-                        autoFocus
+            {textFields[profile].map(
+              ({ name, label, autoComplete, type, max, optional, wide }) => (
+                <Controller
+                  key={name}
+                  name={name}
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid} className={cn("gap-2", wide && "sm:col-span-2")}>
+                      <FieldLabel htmlFor={`rdv-${name}`} className="gap-1.5 font-semibold">
+                        {t(label)}
+                        {optional && <span className="font-normal text-muted-foreground">({t("optional")})</span>}
+                      </FieldLabel>
+                      <Input
+                        {...field}
+                        id={`rdv-${name}`}
+                        type={type}
+                        autoComplete={autoComplete}
+                        maxLength={max}
+                        placeholder={label === "phone" ? "+243 …" : t(`${label}Placeholder`)}
+                        aria-invalid={fieldState.invalid}
+                        className={inputClass}
                       />
-                    </PopoverContent>
-                  </Popover>
-                </Field>
-              )}
-            />
+                      {fieldState.invalid && <FieldError errors={errors(fieldState.error)} />}
+                    </Field>
+                  )}
+                />
+              ),
+            )}
+            {profile === "autre" && (
+              <Controller
+                name="date"
+                control={form.control}
+                render={({ field }) => (
+                  <Field className="gap-2">
+                    <FieldLabel htmlFor="rdv-date" className="font-semibold">
+                      {t("date")}
+                    </FieldLabel>
+                    <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+                      <PopoverTrigger asChild>
+                        <Button
+                          id="rdv-date"
+                          type="button"
+                          variant="outline"
+                          className={cn(
+                            inputClass,
+                            "w-full justify-between rounded-md border-input font-normal shadow-none hover:bg-background",
+                            !field.value && "text-muted-foreground",
+                          )}
+                        >
+                          <span className="truncate">
+                            {field.value ? dateFormatter.format(field.value) : t("datePlaceholder")}
+                          </span>
+                          <CalendarDays aria-hidden="true" className="text-muted-foreground" />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          locale={locale === "en" ? enUS : fr}
+                          selected={field.value}
+                          onSelect={(date) => {
+                            field.onChange(date);
+                            setCalendarOpen(false);
+                          }}
+                          disabled={[{ before: new Date() }, { dayOfWeek: [0] }]}
+                          autoFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </Field>
+                )}
+              />
+            )}
           </div>
 
           <Controller
-            name="objet"
+            key={choice.name}
+            name={choice.name}
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid} className="gap-2">
-                <FieldLabel htmlFor="rdv-objet" className="font-semibold">
-                  {t("subject")}
+                <FieldLabel htmlFor={`rdv-${choice.name}`} className="font-semibold">
+                  {t(choice.label)}
                 </FieldLabel>
                 <Select name={field.name} value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger
-                    id="rdv-objet"
+                    id={`rdv-${choice.name}`}
                     aria-invalid={fieldState.invalid}
                     className={`w-full data-[size=default]:h-12 ${inputClass}`}
                   >
-                    <SelectValue placeholder={t("subjectPlaceholder")} />
+                    <SelectValue placeholder={t(`${choice.label}Placeholder`)} />
                   </SelectTrigger>
                   <SelectContent>
-                    {contactSubjects.map((subject) => (
-                      <SelectItem key={subject} value={subject}>
-                        {t(`subjects.${subject}`)}
+                    {choice.options.map((option) => (
+                      <SelectItem key={option} value={option}>
+                        {t(`subjects.${option}`)}
                       </SelectItem>
                     ))}
                   </SelectContent>

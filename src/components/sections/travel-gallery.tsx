@@ -3,21 +3,15 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { PhotoViewer, type ViewerPhoto } from "@/components/shared/photo-viewer";
+import { PhotoViewer } from "@/components/shared/photo-viewer";
 import { SectionHeader } from "@/components/shared/section-header";
-import { travelPhotos } from "@/lib/data/travel";
+import type { GalleryPhoto } from "@/lib/data/galleries";
 
-// Galerie « Nos voyages en images » : mosaïque, chaque photo s'ouvre dans la visionneuse
-export function TravelGallery() {
+export function TravelGallery({ photos }: { photos: GalleryPhoto[] }) {
   const t = useTranslations("travelPage.gallery");
   const [viewer, setViewer] = useState<number | null>(null);
 
-  const viewerPhotos: ViewerPhoto[] = travelPhotos.map((photo) => ({
-    src: photo.src,
-    alt: t(`items.${photo.id}.alt`),
-    title: t(`items.${photo.id}.title`),
-    subtitle: t(`items.${photo.id}.place`),
-  }));
+  if (photos.length === 0) return null;
 
   return (
     <section aria-labelledby="voyages-galerie-titre" className="container-site py-16 md:py-24">
@@ -30,7 +24,7 @@ export function TravelGallery() {
       />
 
       <ul className="mt-10 columns-2 gap-3 md:mt-12 md:columns-3 md:gap-5">
-        {travelPhotos.map((photo, index) => (
+        {photos.map((photo, index) => (
           <li key={photo.id} className="mb-3 break-inside-avoid md:mb-5">
             <button
               type="button"
@@ -39,7 +33,7 @@ export function TravelGallery() {
             >
               <Image
                 src={photo.src}
-                alt={t(`items.${photo.id}.alt`)}
+                alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
                 sizes="(min-width: 768px) 390px, 50vw"
@@ -47,12 +41,8 @@ export function TravelGallery() {
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 via-45% to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-3.5 text-white md:p-5">
-                <span className="block font-heading text-sm font-bold md:text-lg">
-                  {t(`items.${photo.id}.title`)}
-                </span>
-                <span className="block text-xs text-white/80 md:text-sm">
-                  {t(`items.${photo.id}.place`)}
-                </span>
+                <span className="block font-heading text-sm font-bold md:text-lg">{photo.title}</span>
+                <span className="block text-xs text-white/80 md:text-sm">{photo.subtitle}</span>
               </span>
             </button>
           </li>
@@ -60,7 +50,7 @@ export function TravelGallery() {
       </ul>
 
       <PhotoViewer
-        photos={viewerPhotos}
+        photos={photos}
         index={viewer}
         onIndexChange={setViewer}
         onClose={() => setViewer(null)}

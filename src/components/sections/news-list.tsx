@@ -20,7 +20,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { news, newsCategories, type NewsCategory } from "@/lib/data/news";
+import { newsCategories, type NewsCategory, type NewsItem } from "@/lib/data/news";
 
 type Filter = NewsCategory | "tous";
 
@@ -32,9 +32,8 @@ function isCategory(value: string | null): value is NewsCategory {
   return newsCategories.includes(value as NewsCategory);
 }
 
-// Filtres et grille des publications. La catégorie vit dans l'URL (?categorie=…) :
-// les tuiles Explorer de l'accueil y mènent directement, et le lien reste partageable.
-export function NewsList() {
+// Catégorie dans l'URL (?categorie=) : lien partageable, et cible des tuiles Explorer.
+export function NewsList({ news }: { news: NewsItem[] }) {
   const t = useTranslations("news");
   const router = useRouter();
   const pathname = usePathname();
@@ -59,9 +58,8 @@ export function NewsList() {
   }
 
   function selectFilter(value: string) {
-    // Un clic sur le filtre actif ne doit pas laisser la liste sans filtre
+    // ToggleGroup renvoie "" quand on reclique sur l'option active
     if (!value) return;
-    // Changer de catégorie ramène à la première page
     router.replace(buildUrl(value as Filter), { scroll: false });
   }
 
@@ -125,13 +123,14 @@ export function NewsList() {
         )}
       </div>
 
-      {/* Affichée seulement au-delà de 9 publications */}
       {pageCount > 1 && (
         <Pagination className="mt-10">
           <PaginationContent>
             {page > 1 && (
               <PaginationItem>
                 <PaginationPrevious
+                  label={t("previous")}
+                  aria-label={t("previousPage")}
                   href={buildUrl(filter, page - 1)}
                   onClick={(e) => goToPage(e, page - 1)}
                   className="rounded-full"
@@ -153,6 +152,8 @@ export function NewsList() {
             {page < pageCount && (
               <PaginationItem>
                 <PaginationNext
+                  label={t("next")}
+                  aria-label={t("nextPage")}
                   href={buildUrl(filter, page + 1)}
                   onClick={(e) => goToPage(e, page + 1)}
                   className="rounded-full"

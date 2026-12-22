@@ -1,12 +1,13 @@
 import { Clock, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { use } from "react";
 import { InlineLink } from "@/components/shared/inline-link";
-import { contactInfo, telHref } from "@/lib/data/site";
+import { telHref } from "@/lib/data/site";
+import { getContact } from "@/lib/settings";
 
-// Barre d'infos bleu nuit au-dessus de l'en-tête (adresse, horaires, téléphone)
 export function TopBar() {
-  const t = useTranslations("contactInfo");
-  const phone = contactInfo.phones[0];
+  const { shortAddress, shortHours, phones } = use(getContact(useLocale()));
+  const [phone] = phones;
 
   return (
     <div className="bg-brand-deep text-xs text-brand-deep-foreground sm:text-[13px]">
@@ -14,16 +15,16 @@ export function TopBar() {
         <ul className="flex min-w-0 items-center gap-6">
           <li className="hidden min-w-0 items-center gap-2 md:flex">
             <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
-            <span className="truncate">{t("shortAddress")}</span>
+            <span className="truncate">{shortAddress}</span>
           </li>
-          <li className="flex items-center gap-2 whitespace-nowrap">
+          <li className="flex min-w-0 items-center gap-2">
             <Clock aria-hidden="true" className="size-3.5 shrink-0" />
-            {t("shortHours")}
+            <span className="truncate">{shortHours}</span>
           </li>
         </ul>
         <InlineLink
           href={telHref(phone)}
-          className="gap-2 whitespace-nowrap hover:text-white [&_svg:not([class*='size-'])]:size-3.5"
+          className="shrink-0 gap-2 whitespace-nowrap hover:text-white [&_svg:not([class*='size-'])]:size-3.5"
         >
           <Phone aria-hidden="true" />
           {phone}

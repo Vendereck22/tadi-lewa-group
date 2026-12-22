@@ -1,29 +1,20 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
+import { PagePhoto } from "@/components/shared/page-photo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { photos } from "@/lib/data/images";
-
-const heroImage = photos.hero;
+import { getPagePhotos } from "@/lib/page-photos";
 
 export function Hero() {
   const t = useTranslations("hero");
-  const ti = useTranslations("images");
+  const { hero } = use(getPagePhotos(useLocale()));
   const highlights = t.raw("highlights") as string[];
 
   return (
     <section className="relative isolate overflow-hidden bg-brand-deep text-white">
-      <Image
-        src={heroImage.src}
-        alt={ti("hero")}
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover object-[70%_center]"
-      />
-      {/* Voile bleu nuit : plein à gauche pour la lisibilité du texte, plus léger à droite */}
+      <PagePhoto photo={hero} preload sizes="100vw" className="-z-20" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep via-brand-deep/85 to-brand-deep/40 lg:via-brand-deep/75 lg:to-brand-deep/10"
@@ -44,10 +35,10 @@ export function Hero() {
             {t("description")}
           </p>
 
-          <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-white/90">
-            {highlights.map((item, i) => (
-              <li key={item} className="flex items-center gap-3">
-                {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-white/40" />}
+          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
+            {highlights.map((item) => (
+              <li key={item} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
                 {item}
               </li>
             ))}

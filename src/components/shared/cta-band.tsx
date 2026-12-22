@@ -16,13 +16,11 @@ type Props = {
   secondary?: Action;
 };
 
-// Les liens mailto: ou tel: ne passent pas par le routeur Next
-// (les props reçues de Button asChild — classes, data-slot… — sont transmises au lien)
+// mailto: et tel: ne passent pas par le routeur ; Button asChild transmet ses props au <a>.
 function ActionLink({ href, ...props }: React.ComponentProps<"a"> & { href: string }) {
   return href.startsWith("/") ? <Link href={href} {...props} /> : <a href={href} {...props} />;
 }
 
-// Bandeau bleu marine d'appel à l'action (« Vous avez un projet ? Parlons-en. »…)
 export function CtaBand({
   title,
   description,

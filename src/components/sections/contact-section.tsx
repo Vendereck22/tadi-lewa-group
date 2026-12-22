@@ -1,16 +1,18 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
 import { QuickContactForm } from "@/components/sections/quick-contact-form";
 import { IconCircle } from "@/components/shared/icon-circle";
 import { InlineLink } from "@/components/shared/inline-link";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Card } from "@/components/ui/card";
-import { contactInfo, telHref } from "@/lib/data/site";
+import { telHref } from "@/lib/data/site";
+import { getContact } from "@/lib/settings";
 
 export function ContactSection() {
   const t = useTranslations("contactSection");
   const ti = useTranslations("contactInfo");
-  const addressLines = ti.raw("addressLines") as string[];
+  const contact = use(getContact(useLocale()));
 
   return (
     <section className="container-site grid gap-12 pb-16 md:pb-24 lg:grid-cols-2 lg:gap-12">
@@ -27,8 +29,8 @@ export function ContactSection() {
             <div>
               <p className="font-semibold text-brand">{ti("address")}</p>
               <address className="mt-0.5 not-italic">
-                {addressLines.map((line) => (
-                  <span key={line} className="block">
+                {contact.address.map((line, index) => (
+                  <span key={index} className="block">
                     {line}
                   </span>
                 ))}
@@ -39,8 +41,8 @@ export function ContactSection() {
             <IconCircle icon={Mail} size="lg" />
             <div>
               <p className="font-semibold text-brand">{ti("email")}</p>
-              <InlineLink href={`mailto:${contactInfo.email}`} className="mt-0.5 break-all">
-                {contactInfo.email}
+              <InlineLink href={`mailto:${contact.email}`} className="mt-0.5 break-all">
+                {contact.email}
               </InlineLink>
             </div>
           </li>
@@ -49,7 +51,7 @@ export function ContactSection() {
             <div>
               <p className="font-semibold text-brand">{ti("phone")}</p>
               <p className="mt-0.5">
-                {contactInfo.phones.map((phone, i) => (
+                {contact.phones.map((phone, i) => (
                   <span key={phone}>
                     {i > 0 && <span aria-hidden="true"> · </span>}
                     <InlineLink href={telHref(phone)} className="inline whitespace-nowrap">
@@ -64,7 +66,13 @@ export function ContactSection() {
             <IconCircle icon={Clock} size="lg" />
             <div>
               <p className="font-semibold text-brand">{ti("openingHours")}</p>
-              <p className="mt-0.5">{ti("hours")}</p>
+              <p className="mt-0.5">
+                {contact.hours.map((line, index) => (
+                  <span key={index} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
             </div>
           </li>
         </ul>

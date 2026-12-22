@@ -9,7 +9,7 @@ import { TrainingTopics } from "@/components/sections/training-topics";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
-import { photos } from "@/lib/data/images";
+import { getPagePhotos } from "@/lib/page-photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services">): Promise<Metadata> {
   const { locale } = await params;
@@ -17,15 +17,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   return { title: t("title"), description: t("description") };
 }
 
-// Ancres vers les sections de la page
 const anchors = ["entrepreneurs", "entreprises", "partenariats", "formation"];
 
 export default function ServicesPage({ params }: PageProps<"/[locale]/services">) {
   const { locale } = use(params);
   setRequestLocale(locale);
+  const photos = use(getPagePhotos(locale));
   const t = useTranslations("servicesPage");
   const tCta = useTranslations("cta.services");
-  const ti = useTranslations("images");
 
   return (
     <main>
@@ -38,7 +37,7 @@ export default function ServicesPage({ params }: PageProps<"/[locale]/services">
           </>
         }
         description={t("header.description")}
-        image={{ src: photos.servicesHeader.src, alt: ti("servicesHeader") }}
+        image={photos.servicesHeader}
       >
         <nav aria-label={t("anchorsLabel")} className="mt-7">
           <ul className="flex flex-wrap gap-2.5">

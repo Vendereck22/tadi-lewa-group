@@ -1,0 +1,415 @@
+// Base de données de TADI LEWA GROUP (Neon PostgreSQL).
+// Après chaque modification : npm run db:migrate -- --name <nom>
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Administration
+
+enum AdminRole {
+  ADMIN // tout, y compris les comptes
+  EDITEUR // contenus et boîte de réception
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         AdminRole @default(EDITEUR)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+// Médias
+
+enum MediaProvider {
+  LOCAL // fichier de public/ (photos actuelles du site)
+  CLOUDINARY // image envoyée sur Cloudinary
+}
+
+/// Une image du site. `src` = chemin public (/Images/…) pour LOCAL, public_id pour CLOUDINARY.
+model Media {
+  id        String        @id @default(cuid())
+  provider  MediaProvider @default(CLOUDINARY)
+  src       String        @unique
+  width     Int?
+  height    Int?
+  /// Texte alternatif (accessibilité), dans les deux langues
+  altFr     String        @default("")
+  altEn     String        @default("")
+  folder    String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  news         News[]
+  partners     Partner[]     @relation("logo")
+  darkPartners Partner[]     @relation("logoDark")
+  galleryItems GalleryItem[]
+  teamMembers  TeamMember[]
+  pagePhotos   PagePhoto[]
+}
+
+// Actualités
+
+enum NewsCategory {
+  evenement
+  formation
+  projet_a_venir @map("projet-a-venir")
+  archives
+}
+
+enum PublishStatus {
+  BROUILLON
+  PUBLIE
+}
+
+model News {
+  id          String        @id @default(cuid())
+  /// Identifiant lisible, utilisé dans les liens
+  slug        String        @unique
+  titleFr     String
+  titleEn     String
+  excerptFr   String
+  excerptEn   String
+  category    NewsCategory
+  /// Date de l'événement ; null si pas encore connue
+  date        DateTime?     @db.Date
+  imageId     String?
+  image       Media?        @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  facebookUrl String
+  featured    Boolean       @default(false)
+  status      PublishStatus @default(BROUILLON)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, date])
+}
+
+// Partenaires
+
+model Partner {
+  id         String   @id @default(cuid())
+  name       String
+  logoId     String
+  logo       Media    @relation("logo", fields: [logoId], references: [id], onDelete: Restrict)
+  /// Version pour le mode sombre ; vide : le même logo dans les deux modes
+  logoDarkId String?
+  logoDark   Media?   @relation("logoDark", fields: [logoDarkId], references: [id], onDelete: Restrict)
+  website    String?
+  /// N'est plus affichée : le logo est montré seul, sans tuile
+  background String?
+  /// Logo réduit à un symbole : nom écrit à côté, dans cette couleur
+  nameColor  String?
+  order      Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([published, order])
+}
+
+// Galeries
+
+enum Gallery {
+  REALISATIONS // « Nos réalisations » (accueil)
+  PANELISTES // « Nos panélistes »
+  ENTREPRENEURS // « Nos entrepreneurs et leurs produits »
+  VOYAGES // « En images » (page Voyages)
+}
+
+model GalleryItem {
+  id         String   @id @default(cuid())
+  gallery    Gallery
+  /// Identifiant du contenu de départ (ex. « awards »), pour l'import
+  key        String
+  mediaId    String
+  media      Media    @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  titleFr    String?
+  titleEn    String?
+  /// Catégorie, texte court, fonction du panéliste ou lieu, selon la galerie
+  subtitleFr String?
+  subtitleEn String?
+  /// Cadrage de la photo (CSS object-position, ex. « 50% 30% »)
+  position   String   @default("50% 50%")
+  /// Entrepreneurs : secteur (alimentation, beaute, mode) et marque
+  sector     String?
+  brand      String?
+  /// Panélistes : nom
+  personName String?
+  /// N'est plus utilisée : la fonction est traduite dans subtitleFr et subtitleEn
+  personRole String?
+  order      Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([gallery, key])
+  @@index([gallery, published, order])
+}
+
+// Équipe
+
+enum TeamPole {
+  direction
+  programmes
+  evenements
+  communication
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  name      String
+  roleFr    String
+  roleEn    String
+  bioFr     String   @default("")
+  bioEn     String   @default("")
+  pole      TeamPole
+  photoId   String?
+  photo     Media?   @relation(fields: [photoId], references: [id], onDelete: SetNull)
+  linkedin  String?
+  email     String?
+  /// Le fondateur : son message est affiché dans « Le mot du fondateur »
+  isFounder Boolean  @default(false)
+  messageFr String?
+  messageEn String?
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Chiffres clés
+
+model Stat {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Int
+  /// Affiché après le nombre (« + », « m² »…)
+  suffix    String?
+  labelFr   String
+  labelEn   String
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+// Boîte de réception
+
+enum MessageSource {
+  ACCUEIL // formulaire court de l'accueil
+  CONTACT // page Contact
+}
+
+enum InboxStatus {
+  NOUVEAU
+  LU
+  TRAITE
+  ARCHIVE
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  source    MessageSource @default(ACCUEIL)
+  name      String
+  phone     String
+  email     String
+  /// Valeur stable du formulaire (rendez-vous, accompagnement, partenariat…)
+  subject   String
+  message   String
+  locale    String        @default("fr")
+  status    InboxStatus   @default(NOUVEAU)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+enum AppointmentStatus {
+  NOUVEAU
+  CONFIRME
+  TERMINE
+  ANNULE
+}
+
+model Appointment {
+  id            String               @id @default(cuid())
+  /// Rubrique choisie : exposant, partenaire, autre
+  profile       String
+  name          String
+  /// Absent chez les premiers exposants : le formulaire ne le demandait pas
+  phone         String?
+  email         String
+  preferredDate DateTime?            @db.Date
+  subject       String
+  message       String
+  /// Demandée aux exposants et aux partenaires
+  company       String?
+  locale        String               @default("fr")
+  status        AppointmentStatus    @default(NOUVEAU)
+  /// Notes internes de l'équipe
+  notes         String?
+  tables        FairTable[]
+  deliveries    NewsletterDelivery[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, createdAt])
+}
+
+// Foires
+
+model Fair {
+  id         String      @id @default(cuid())
+  name       String
+  startsOn   DateTime    @db.Date
+  endsOn     DateTime    @db.Date
+  /// Tables numérotées de 1 à tableCount
+  tableCount Int
+  tables     FairTable[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([startsOn])
+}
+
+/// Table donnée à un exposant : un numéro par foire, une table par exposant et par foire
+model FairTable {
+  id            String        @id @default(cuid())
+  fairId        String
+  fair          Fair          @relation(fields: [fairId], references: [id], onDelete: Cascade)
+  appointmentId String
+  appointment   Appointment   @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  number        Int
+  /// Code du badge (QR). Il disparaît avec la table : un ancien badge n'est plus reconnu.
+  code          String        @unique
+  /// Dernier badge envoyé par email, et le numéro de table qu'il indiquait
+  badgeSentAt   DateTime?
+  badgeNumber   Int?
+  arrivals      FairArrival[]
+  createdAt     DateTime      @default(now())
+
+  @@unique([fairId, number])
+  @@unique([fairId, appointmentId])
+  @@index([appointmentId])
+}
+
+/// Passage d'un exposant à l'entrée : un seul par jour de foire
+model FairArrival {
+  id        String    @id @default(cuid())
+  tableId   String
+  table     FairTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  day       DateTime  @db.Date
+  arrivedAt DateTime  @default(now())
+  /// Nom du compte qui a noté l'arrivée
+  notedBy   String
+
+  @@unique([tableId, day])
+}
+
+/// Code partagé par les agents d'entrée pour ouvrir les badges scannés avec la caméra d'un téléphone,
+/// sans compte admin. Une seule ligne : un nouveau code remplace l'ancien.
+model EntranceCode {
+  id        Int      @id @default(1)
+  code      String
+  /// Secret gardé par le téléphone une fois le code saisi. Il change avec le code.
+  token     String   @unique
+  expiresAt DateTime
+  /// Nom du compte qui a généré le code
+  createdBy String
+  createdAt DateTime @default(now())
+}
+
+enum SubscriberStatus {
+  ACTIF
+  DESINSCRIT
+}
+
+model NewsletterSubscriber {
+  id             String               @id @default(cuid())
+  email          String               @unique
+  locale         String               @default("fr")
+  status         SubscriberStatus     @default(ACTIF)
+  createdAt      DateTime             @default(now())
+  unsubscribedAt DateTime?
+  /// Identifiant secret du lien de désabonnement placé dans chaque email
+  token          String               @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deliveries     NewsletterDelivery[]
+}
+
+/// À qui s'adresse un message
+enum CampaignAudience {
+  ABONNES
+  EXPOSANTS
+}
+
+/// Message écrit dans l'admin et envoyé aux abonnés ou aux exposants choisis
+model NewsletterCampaign {
+  id         String               @id @default(cuid())
+  audience   CampaignAudience     @default(ABONNES)
+  subject    String
+  body       String
+  /// Nom du compte qui a lancé l'envoi
+  sentBy     String
+  createdAt  DateTime             @default(now())
+  deliveries NewsletterDelivery[]
+
+  @@index([createdAt])
+}
+
+enum DeliveryStatus {
+  EN_ATTENTE
+  EN_COURS
+  ENVOYE
+  ECHEC
+}
+
+/// Un message pour un abonné ou un exposant, selon le public du message.
+/// L'adresse n'est pas recopiée : elle disparaît avec la personne.
+model NewsletterDelivery {
+  id            String                @id @default(cuid())
+  campaignId    String
+  campaign      NewsletterCampaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  subscriberId  String?
+  subscriber    NewsletterSubscriber? @relation(fields: [subscriberId], references: [id], onDelete: SetNull)
+  appointmentId String?
+  appointment   Appointment?          @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  status        DeliveryStatus        @default(EN_ATTENTE)
+  /// Raison d'un échec, affichée dans l'admin
+  error         String?
+  updatedAt     DateTime              @updatedAt
+
+  @@unique([campaignId, subscriberId])
+  @@unique([campaignId, appointmentId])
+  @@index([campaignId, status])
+  @@index([subscriberId])
+  @@index([appointmentId])
+}
+
+// Paramètres
+
+/// Photo d'un emplacement fixe du site (liste : src/lib/data/page-photos.ts)
+model PagePhoto {
+  key       String   @id
+  mediaId   String
+  media     Media    @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  /// Point gardé visible quand la photo est recadrée (CSS object-position)
+  position  String   @default("50% 50%")
+  updatedAt DateTime @updatedAt
+}
+
+/// Réglages du site, une clé par bloc : « contact » et « social » (src/lib/data/settings.ts)
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

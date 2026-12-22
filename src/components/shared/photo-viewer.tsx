@@ -29,7 +29,6 @@ type Props = {
 
 const navClass = "rounded-full text-white hover:bg-white/15 hover:text-white";
 
-// Visionneuse plein écran des galeries : flèches, touches ← → et Échap
 export function PhotoViewer({ photos, index, onIndexChange, onClose }: Props) {
   const t = useTranslations("viewer");
   const count = photos.length;

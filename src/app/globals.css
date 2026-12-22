@@ -137,6 +137,10 @@
   }
   h1, h2, h3, h4 {
     @apply font-heading tracking-tight;
+    text-wrap: balance;
+  }
+  p, li, dd, blockquote {
+    text-wrap: pretty;
   }
 }
 
@@ -156,6 +160,17 @@
 @theme {
   --animate-marquee: marquee 45s linear infinite;
   --animate-marquee-reverse: marquee 45s linear infinite reverse;
+  /* Barres du graphique de l'admin : poussent depuis la ligne de base */
+  --animate-bar-grow: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
 
   @keyframes marquee {
     from {
@@ -164,5 +179,24 @@
     to {
       transform: translateX(-50%);
     }
+  }
+}
+
+/* Impression des badges : seule la planche part à l'imprimante, sans le reste de la page */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body:has(> .print-sheet) {
+    background: #fff;
+  }
+
+  body:has(> .print-sheet) > :not(.print-sheet) {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block;
   }
 }

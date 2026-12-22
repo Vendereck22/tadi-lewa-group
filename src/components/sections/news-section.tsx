@@ -1,15 +1,17 @@
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { FeaturedNewsCard, NewsCard } from "@/components/shared/news-card";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { news } from "@/lib/data/news";
+import { getPublishedNews } from "@/lib/news";
 
-export function NewsSection() {
-  const t = useTranslations("newsSection");
+export async function NewsSection() {
+  const t = await getTranslations("newsSection");
+  const news = await getPublishedNews(await getLocale());
   const featured = news.find((item) => item.featured);
   const latest = news.filter((item) => !item.featured).slice(0, 4);
+  if (news.length === 0) return null;
 
   return (
     <section className="container-site pb-16 md:pt-4 md:pb-24">

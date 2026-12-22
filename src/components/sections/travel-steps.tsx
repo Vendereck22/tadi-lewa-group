@@ -4,7 +4,6 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Card } from "@/components/ui/card";
 import { travelSteps, travelStrengths } from "@/lib/data/travel";
 
-// Atouts de l'accompagnement, puis les 4 étapes d'un voyage organisé avec nous
 export function TravelSteps() {
   const t = useTranslations("travelPage");
 

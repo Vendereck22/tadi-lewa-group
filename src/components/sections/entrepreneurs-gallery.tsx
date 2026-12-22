@@ -7,32 +7,26 @@ import { useState } from "react";
 import { PhotoViewer, type ViewerPhoto } from "@/components/shared/photo-viewer";
 import { SectionHeader } from "@/components/shared/section-header";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import {
-  entrepreneurProducts,
-  entrepreneurSectors,
-  type EntrepreneurSector,
-} from "@/lib/data/entrepreneurs";
+import { entrepreneurSectors, type EntrepreneurSector, type GalleryPhoto } from "@/lib/data/galleries";
 
 type Filter = EntrepreneurSector | "all";
 
-const filters: Filter[] = ["all", ...entrepreneurSectors];
-
-// Grille des entrepreneurs et de leurs produits, filtrable par secteur ;
-// chaque photo est recadrée sur son sujet et s'ouvre en grand dans la visionneuse
-export function EntrepreneursGallery() {
+export function EntrepreneursGallery({ photos }: { photos: GalleryPhoto[] }) {
   const t = useTranslations("entrepreneursGallery");
   const [filter, setFilter] = useState<Filter>("all");
   const [viewer, setViewer] = useState<number | null>(null);
 
-  const items = entrepreneurProducts.filter(
-    (item) => filter === "all" || item.sector === filter,
-  );
+  if (photos.length === 0) return null;
 
+  // Pas de bouton pour un secteur sans photo
+  const sectors = entrepreneurSectors.filter((sector) => photos.some((item) => item.sector === sector));
+  const filters: Filter[] = ["all", ...sectors];
+  const items = photos.filter((item) => filter === "all" || item.sector === filter);
   const viewerPhotos: ViewerPhoto[] = items.map((item) => ({
     src: item.src,
-    alt: t(`items.${item.id}.alt`),
-    title: item.brand ?? t(`items.${item.id}.title`),
-    subtitle: t(`sectors.${item.sector}`),
+    alt: item.alt,
+    title: item.title,
+    subtitle: item.sector ? t(`sectors.${item.sector}`) : item.subtitle,
   }));
 
   return (
@@ -50,7 +44,7 @@ export function EntrepreneursGallery() {
         spacing={2}
         value={filter}
         onValueChange={(value) => {
-          // Un clic sur le filtre actif ne doit pas vider la mosaïque
+          // ToggleGroup renvoie "" quand on reclique sur l'option active
           if (value) setFilter(value as Filter);
         }}
         aria-label={t("filterLabel")}
@@ -67,7 +61,6 @@ export function EntrepreneursGallery() {
         ))}
       </ToggleGroup>
 
-      {/* Grille régulière : cartes de même format (2 / 3 / 4 par ligne), dernière ligne centrée */}
       <ul aria-live="polite" className="mt-10 flex flex-wrap justify-center gap-3 md:mt-12 md:gap-5">
         {items.map((item, index) => (
           <li
@@ -81,16 +74,18 @@ export function EntrepreneursGallery() {
             >
               <Image
                 src={item.src}
-                alt={t(`items.${item.id}.alt`)}
+                alt={item.alt}
                 fill
                 sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw"
                 style={{ objectPosition: item.position }}
                 className="object-cover transition duration-700 group-hover:scale-105"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 via-45% to-transparent transition group-hover:from-black/85" />
-              <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-primary backdrop-blur md:text-xs">
-                {t(`sectors.${item.sector}`)}
-              </span>
+              {item.sector && (
+                <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-primary backdrop-blur md:text-xs">
+                  {t(`sectors.${item.sector}`)}
+                </span>
+              )}
               <span
                 aria-hidden="true"
                 className="absolute top-3 right-3 grid size-8 place-items-center rounded-full bg-black/40 text-white opacity-0 backdrop-blur transition group-hover:opacity-100"
@@ -98,15 +93,10 @@ export function EntrepreneursGallery() {
                 <Expand className="size-3.5" />
               </span>
               <span className="absolute inset-x-0 bottom-0 p-3.5 text-white md:p-4">
-                <span className="block font-heading text-sm font-bold md:text-base">
-                  {item.brand ?? t(`items.${item.id}.title`)}
-                </span>
-                {/* Description dévoilée au survol : la photo reste dégagée au repos */}
+                <span className="block font-heading text-sm font-bold md:text-base">{item.title}</span>
                 <span className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
                   <span className="overflow-hidden">
-                    <span className="block pt-0.5 text-xs leading-snug text-white/80">
-                      {t(`items.${item.id}.text`)}
-                    </span>
+                    <span className="block pt-0.5 text-xs leading-snug text-white/80">{item.subtitle}</span>
                   </span>
                 </span>
               </span>

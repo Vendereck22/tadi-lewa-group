@@ -5,17 +5,17 @@ import { useState } from "react";
 import { MemberCard } from "@/components/shared/member-card";
 import { SectionHeader } from "@/components/shared/section-header";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { teamMembers, teamPoles, type TeamPole } from "@/lib/data/team";
+import { teamPoles, type TeamMember, type TeamPole } from "@/lib/data/team";
 
 type Filter = TeamPole | "tous";
 
-const filters: Filter[] = ["tous", ...teamPoles];
-
-export function MembersSection() {
+export function MembersSection({ members: team }: { members: TeamMember[] }) {
   const t = useTranslations("about.members");
   const tp = useTranslations("team.poles");
   const [filter, setFilter] = useState<Filter>("tous");
-  const members = filter === "tous" ? teamMembers : teamMembers.filter((m) => m.pole === filter);
+  // Pas de bouton pour un pôle sans membre
+  const filters: Filter[] = ["tous", ...teamPoles.filter((pole) => team.some((member) => member.pole === pole))];
+  const members = filter === "tous" ? team : team.filter((member) => member.pole === filter);
 
   return (
     <section className="border-y bg-muted py-16 md:py-24">
@@ -26,7 +26,7 @@ export function MembersSection() {
           type="single"
           spacing={2}
           value={filter}
-          // Un clic sur le filtre actif ne doit pas laisser la liste sans filtre
+          // ToggleGroup renvoie "" quand on reclique sur l'option active
           onValueChange={(value) => value && setFilter(value as Filter)}
           aria-label={t("filterLabel")}
           className="mt-8 flex-wrap"

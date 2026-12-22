@@ -5,6 +5,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, type FieldError as FormError } from "react-hook-form";
 import { toast } from "sonner";
+import { HoneypotField } from "@/components/shared/honeypot-field";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -31,14 +32,12 @@ const defaultValues: QuickContactValues = {
   message: "",
 };
 
-// Texte toujours en bleu marine : seuls la bordure, le libellé et le message passent en rouge
 const inputClass = "h-12 rounded-md bg-background px-4 text-base text-foreground md:text-[15px]";
 
-// Formulaire court de l'accueil (nom, téléphone, email, objet, message)
 export function QuickContactForm() {
   const t = useTranslations("form");
   const tc = useTranslations("common");
-  // Les messages de zod sont des clés : on les traduit à l'affichage
+  // Les erreurs zod sont des clés de traduction
   const errors = (error?: FormError) =>
     error?.message ? [{ message: t(`errors.${error.message}`) }] : undefined;
   const form = useForm<QuickContactValues>({
@@ -58,6 +57,7 @@ export function QuickContactForm() {
 
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+      <HoneypotField control={form.control} name="website" />
       <FieldGroup className="gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <Controller
@@ -93,7 +93,7 @@ export function QuickContactForm() {
                   id="quick-telephone"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="+243 ..."
+                  placeholder="+243 …"
                   aria-invalid={fieldState.invalid}
                   className={inputClass}
                 />

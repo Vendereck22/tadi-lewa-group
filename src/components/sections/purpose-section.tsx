@@ -26,7 +26,6 @@ export function PurposeSection() {
         <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
           {items.map(({ key, icon, highlighted }) => (
             <li key={key}>
-              {/* La carte du milieu (vision) est mise en avant en bleu marine */}
               <Card
                 className={cn(
                   "h-full gap-0 rounded-3xl p-7 shadow-none md:p-8",

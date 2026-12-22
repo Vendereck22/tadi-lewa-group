@@ -17,7 +17,6 @@ export function ExploreGrid() {
         className="max-w-none"
       />
 
-      {/* 7 tuiles : la dernière est centrée (mobile : pleine largeur, tablette : colonne du milieu) */}
       <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:mt-12 lg:grid-cols-7 lg:gap-5">
         {tiles.map((tile) => (
           <li

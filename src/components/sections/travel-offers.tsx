@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
 import { IconCircle } from "@/components/shared/icon-circle";
+import { PagePhoto } from "@/components/shared/page-photo";
 import { SectionHeader } from "@/components/shared/section-header";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
@@ -9,10 +10,11 @@ import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { appointmentHref } from "@/lib/data/site";
 import { travelOffers } from "@/lib/data/travel";
+import { getPagePhotos } from "@/lib/page-photos";
 
-// Les trois formules de voyage : tourisme, affaires & entrepreneuriat, études
 export function TravelOffers() {
   const t = useTranslations("travelPage.offers");
+  const photos = use(getPagePhotos(useLocale()));
 
   return (
     <section className="container-site py-16 md:py-24">
@@ -20,18 +22,12 @@ export function TravelOffers() {
 
       <ul className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-3">
         {travelOffers.map((offer) => (
-          <li key={offer.id} id={offer.id} className="scroll-mt-28">
-            <Card className="h-full gap-0 overflow-hidden rounded-3xl py-0 shadow-none">
+          <li key={offer.id} id={offer.id} className="row-span-6 grid scroll-mt-28 grid-rows-subgrid gap-0">
+            <Card className="row-span-6 grid grid-rows-subgrid gap-0 overflow-hidden rounded-3xl py-0 shadow-none">
               <AspectRatio ratio={4 / 3}>
-                <Image
-                  src={offer.image}
-                  alt={t(`items.${offer.id}.alt`)}
-                  fill
-                  sizes="(min-width: 1024px) 390px, 100vw"
-                  className="object-cover"
-                />
+                <PagePhoto photo={photos[offer.image]} sizes="(min-width: 1024px) 390px, 100vw" />
               </AspectRatio>
-              <div className="flex flex-1 flex-col p-6 md:p-7">
+              <div className="row-span-5 grid grid-rows-subgrid gap-0 p-6 md:p-7">
                 <div className="flex items-center gap-3">
                   <IconCircle icon={offer.icon} variant="light" size="sm" className="rounded-xl" />
                   <p className="text-xs font-semibold tracking-[0.15em] text-brand uppercase">
@@ -50,7 +46,7 @@ export function TravelOffers() {
                   ))}
                 </ul>
 
-                <Button asChild className="mt-7 h-11 self-start px-5 font-semibold">
+                <Button asChild className="mt-7 h-11 justify-self-start px-5 font-semibold">
                   <Link href={appointmentHref}>
                     {t(`items.${offer.id}.cta`)}
                     <ArrowRight />

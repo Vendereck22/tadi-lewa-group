@@ -11,7 +11,6 @@ type Props = {
   delay?: number;
 };
 
-// Compteur : monte de 0 à `value` chaque fois qu'il entre à l'écran, revient à 0 quand il en sort.
 // Rendu serveur et mouvement réduit : la valeur finale s'affiche directement.
 export function CountUp({ value, duration = 2200, delay = 0 }: Props) {
   const locale = useLocale();
@@ -34,7 +33,7 @@ export function CountUp({ value, duration = 2200, delay = 0 }: Props) {
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / duration, 1);
-        // Démarre vite et ralentit en fin de course (ease-out cubique)
+        // ease-out cubique
         setCurrent(Math.round(value * (1 - (1 - progress) ** 3)));
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
@@ -47,7 +46,6 @@ export function CountUp({ value, duration = 2200, delay = 0 }: Props) {
         if (entry.isIntersecting) {
           timer = setTimeout(run, delay);
         } else {
-          // Hors de l'écran : prêt à recompter au prochain passage
           setCurrent(0);
         }
       },

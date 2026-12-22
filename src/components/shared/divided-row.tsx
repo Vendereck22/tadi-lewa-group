@@ -6,7 +6,6 @@ type Props = {
   label?: string;
 };
 
-// Bande de piliers séparés par des Separator : verticaux sur ordinateur, horizontaux sur mobile
 export function DividedRow({ items, label }: Props) {
   return (
     <div

@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 
 const HASH_KEY = "tadi-lewa-locale-hash";
 
-// Sélecteur FR / EN : garde la page, les filtres (?categorie=…) et l'ancre (#equipe…)
 export function LanguageSwitcher({ className }: { className?: string }) {
   const t = useTranslations("language");
   const locale = useLocale();
@@ -17,8 +16,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  // Le routeur abandonne l'ancre (#equipe…) en changeant de langue, et ce composant est
-  // recréé avec le layout [locale] : l'ancre passe donc par sessionStorage
+  // Le routeur perd l'ancre au changement de langue et ce composant est recréé
+  // avec le layout [locale] : l'ancre transite par sessionStorage.
   useEffect(() => {
     try {
       const hash = sessionStorage.getItem(HASH_KEY);

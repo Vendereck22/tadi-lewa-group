@@ -32,8 +32,8 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Sur l'accueil, tant qu'on n'a pas défilé, l'en-tête prend le bleu nuit du hero ;
-  // les enfants s'adaptent via les variantes group-data-[overlay=true]/header
+  // Sur l'accueil, avant défilement, l'en-tête reprend le bleu nuit du hero ;
+  // les enfants suivent via group-data-[overlay=true]/header.
   const overlay = isHome && !scrolled;
 
   return (
@@ -50,7 +50,6 @@ export function SiteHeader() {
         <Logo />
 
         <div className="flex items-center gap-2 lg:gap-4">
-          {/* Liens alignés à droite (le bouton « Prendre rendez-vous » reste dans les bandeaux) */}
           <NavigationMenu viewport={false} aria-label={t("main")} className="hidden flex-none lg:flex">
             <NavigationMenuList className="gap-1">
               {navLinks.map((link) => (
@@ -67,7 +66,6 @@ export function SiteHeader() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* Langue et thème : dans la barre dès 640 px, dans le menu mobile en dessous */}
           <div className="hidden items-center gap-2 sm:flex">
             <LanguageSwitcher />
             <ModeToggle />

@@ -8,7 +8,6 @@ type Props = {
   className?: string;
 };
 
-// Pilier de valeur : icône, titre, sous-titre
 export function ValueItem({ icon: Icon, title, subtitle, className }: Props) {
   return (
     <div className={cn("flex items-center gap-4", className)}>

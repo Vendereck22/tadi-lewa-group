@@ -12,8 +12,6 @@ type Props = {
   className?: string;
 };
 
-// Logo officiel, décliné depuis public/logo/20261103_111153 2.png :
-// logo-horizontal(-white).png pour les barres, logo-white.png (empilé) pour le pied de page
 export function Logo({ variant = "default", className }: Props) {
   const t = useTranslations("logo");
 
@@ -23,7 +21,6 @@ export function Logo({ variant = "default", className }: Props) {
         <Image src="/logo/logo-white.png" alt="" width={900} height={620} className="h-auto w-44" />
       ) : (
         <>
-          {/* Deux versions : texte blanc en mode nuit, et sur l'en-tête bleu nuit de l'accueil */}
           <Image
             src="/logo/logo-horizontal.png"
             alt=""
@@ -37,7 +34,6 @@ export function Logo({ variant = "default", className }: Props) {
             alt=""
             width={642}
             height={192}
-            // Visible dès l'arrivée sur l'accueil (en-tête bleu nuit) : pas de chargement différé
             loading="eager"
             className="hidden h-12 w-auto md:h-14 dark:block group-data-[overlay=true]/header:block"
           />

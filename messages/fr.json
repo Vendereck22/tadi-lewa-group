@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "TADI LEWA GROUP SARLU",
-    "template": "%s | TADI LEWA GROUP",
-    "description": "TADI LEWA GROUP SARLU : accompagnement des entrepreneurs, solutions pour les entreprises, partenariats et formation à Kinshasa."
+    "title": "TADI LEWA GROUP SARLU",
+    "template": "%s | TADI LEWA GROUP",
+    "description": "TADI LEWA GROUP SARLU : accompagnement des entrepreneurs, solutions pour les entreprises, partenariats et formation à Kinshasa."
   },
   "common": {
     "home": "Accueil",
@@ -12,7 +12,8 @@
     "contactUs": "Nous contacter",
     "seeOnFacebook": "Voir sur Facebook",
     "sending": "Envoi en cours…",
-    "kinshasa": "Kinshasa, RDC"
+    "kinshasa": "Kinshasa, RDC",
+    "close": "Fermer"
   },
   "nav": {
     "home": "Accueil",
@@ -38,20 +39,9 @@
     "en": "English"
   },
   "logo": {
-    "home": "TADI LEWA GROUP SARLU, retour à l'accueil"
+    "home": "TADI LEWA GROUP SARLU, retour à l’accueil"
   },
   "contactInfo": {
-    "addressLines": [
-      "43 Bis, Avenue Colonel Mpia",
-      "Joli-Parc, C/Ngaliema – Kinshasa"
-    ],
-    "shortAddress": "43 Bis, Av. Colonel Mpia, Joli-Parc, Ngaliema – Kinshasa",
-    "hours": "Du lundi au samedi, 07h00 – 18h00",
-    "shortHours": "Lun – Sam : 07h00 – 18h00",
-    "hoursLines": [
-      "Lundi – samedi : 07h00 – 18h00",
-      "Dimanche : fermé"
-    ],
     "address": "Adresse",
     "phone": "Téléphone",
     "email": "Email",
@@ -75,14 +65,14 @@
     "backToTop": "Retour en haut"
   },
   "hero": {
-    "badge": "Bienvenue chez TADI LEWA GROUP SARLU",
+    "badge": "Bienvenue chez TADI LEWA GROUP SARLU",
     "titleStart": "Ensemble, construisons",
     "titleHighlight": "un avenir meilleur",
-    "description": "Nous accompagnons les entrepreneurs et les entreprises congolaises pour bâtir un avenir entrepreneurial prospère, à travers l'innovation et le partenariat durable.",
+    "description": "Conseil, formation, événements et mise en relation : nous aidons les entrepreneurs et les entreprises congolaises à structurer leurs projets et à les faire grandir.",
     "highlights": [
-      "Innovation",
-      "Engagement",
-      "Impact durable"
+      "Conseil & formation",
+      "Foire MADE IN CONGO",
+      "Mise en relation"
     ],
     "primary": "Découvrir notre mission",
     "secondary": "Nous contacter"
@@ -111,13 +101,13 @@
   "servicesSection": {
     "eyebrow": "Nos services",
     "title": "Des solutions pour faire grandir vos projets",
-    "intro": "Conseil, formation, appui et mise en relation : nous intervenons à chaque étape de votre parcours entrepreneurial."
+    "intro": "Conseil, formation, appui et mise en relation : nous intervenons à chaque étape de votre parcours entrepreneurial."
   },
   "services": {
     "entrepreneurs": {
       "title": "Accompagnement des entrepreneurs",
-      "summary": "Conseil, formation et appui pour faire grandir vos projets, de l'idée jusqu'au lancement.",
-      "description": "Vous avez une idée ou une jeune entreprise ? Nous vous aidons à structurer votre projet, à gagner en compétences et à franchir chaque étape avec méthode.",
+      "summary": "Conseil, formation et appui pour faire grandir vos projets, de l’idée jusqu’au lancement.",
+      "description": "Vous avez une idée ou une jeune entreprise ? Nous vous aidons à structurer votre projet, à gagner en compétences et à franchir chaque étape avec méthode.",
       "features": [
         "Conseil et diagnostic du projet",
         "Élaboration du business plan",
@@ -134,19 +124,19 @@
         "Conseil en gestion et stratégie",
         "Formation des équipes",
         "Visibilité et communication",
-        "Organisation d'événements"
+        "Organisation d’événements"
       ],
       "cta": "Demander une offre"
     },
     "partenariats": {
       "title": "Partenariats et opportunités",
-      "summary": "Ensemble pour créer plus d'opportunités : mise en relation, événements et réseaux d'affaires.",
-      "description": "Ensemble pour créer plus d'opportunités : nous connectons entrepreneurs, entreprises, institutions et investisseurs autour de projets concrets.",
+      "summary": "Ensemble pour créer plus d’opportunités : mise en relation, événements et réseaux d’affaires.",
+      "description": "Ensemble pour créer plus d’opportunités : nous connectons entrepreneurs, entreprises, institutions et investisseurs autour de projets concrets.",
       "features": [
-        "Mise en relation d'affaires",
-        "Sponsoring d'événements",
+        "Mise en relation d’affaires",
+        "Sponsoring d’événements",
         "Projets communs à impact",
-        "Réseau d'experts et intervenants"
+        "Réseau d’experts et intervenants"
       ],
       "cta": "Devenir partenaire"
     }
@@ -155,9 +145,9 @@
     "eyebrow": "À propos",
     "title": "Notre vision",
     "lead": "Être un partenaire de confiance pour le développement durable.",
-    "text": "TADI LEWA GROUP SARLU réunit une équipe dynamique et engagée autour d'une conviction : l'entrepreneuriat est le moteur d'un Congo prospère. [Ajoutez ici l'historique, la mission et les chiffres clés de l'entreprise.]",
+    "text": "TADI LEWA GROUP SARLU réunit une équipe de terrain autour d’une conviction : l’entrepreneuriat est le moteur d’un Congo prospère.",
     "highlights": [
-      "Formation & conseil",
+      "Formation & conseil",
       "Événements entrepreneuriaux",
       "Réseau de partenaires",
       "Projets à impact"
@@ -165,7 +155,7 @@
   },
   "explore": {
     "eyebrow": "Explorer",
-    "title": "Tout TADI LEWA GROUP en un coup d'œil",
+    "title": "Tout TADI LEWA GROUP en un coup d’œil",
     "items": {
       "news": "Actualité",
       "events": "Événements",
@@ -179,76 +169,14 @@
   "teamPreview": {
     "eyebrow": "Notre équipe",
     "title": "Derrière chaque succès, une équipe extraordinaire",
-    "text": "Une équipe dynamique et engagée pour porter plus loin la vision de TADI LEWA GROUP SARLU : direction, programmes, événements et communication, au service des entrepreneurs.",
-    "cta": "Rencontrer l'équipe"
+    "text": "Direction, programmes, événements et communication : une équipe de terrain qui prépare les foires, anime les formations et suit les entrepreneurs dans la durée.",
+    "cta": "Rencontrer l’équipe"
   },
   "realisations": {
     "eyebrow": "Nos activités",
     "title": "Nos réalisations",
-    "description": "Foires entrepreneuriales, panels d'experts, ateliers et remises de prix : retour en images sur les activités que nous avons menées aux côtés des entrepreneurs congolais.",
-    "galleryLabel": "Galerie de nos réalisations",
-    "items": {
-      "awards": {
-        "category": "Remise de prix",
-        "title": "Des entrepreneurs récompensés",
-        "alt": "Remise d'un trophée à une lauréate sur la scène de la foire Made in Congo"
-      },
-      "panels": {
-        "category": "Conférences",
-        "title": "Panels d'experts",
-        "alt": "Un panéliste prend la parole lors d'un débat sur scène"
-      },
-      "fair": {
-        "category": "Foire Made in Congo",
-        "title": "Des stands pour se faire connaître",
-        "alt": "Deux exposants devant leur stand de chapeaux et accessoires en wax"
-      },
-      "workshops": {
-        "category": "Formation",
-        "title": "Ateliers de préparation",
-        "alt": "Entrepreneurs réunis autour d'une grande table pour un atelier"
-      },
-      "culture": {
-        "category": "Animation",
-        "title": "La culture congolaise à l'honneur",
-        "alt": "Danseuses en tenue traditionnelle accompagnées d'un tambour"
-      },
-      "audience": {
-        "category": "Événement",
-        "title": "Un public au rendez-vous",
-        "alt": "Une salle comble suit les interventions de la foire"
-      },
-      "innovation": {
-        "category": "Innovation",
-        "title": "Tech et réalité virtuelle",
-        "alt": "Stand de démonstration de jeux vidéo et de réalité virtuelle en plein air"
-      },
-      "localProducts": {
-        "category": "Produits locaux",
-        "title": "Le savoir-faire local",
-        "alt": "Une exposante présente ses jus artisanaux sur son stand"
-      },
-      "health": {
-        "category": "Santé",
-        "title": "Dépistage gratuit sur place",
-        "alt": "Des soignants réalisent un dépistage auprès d'un visiteur"
-      },
-      "networking": {
-        "category": "Networking",
-        "title": "Des rencontres qui comptent",
-        "alt": "Participants en pleine discussion lors d'un temps d'échange"
-      },
-      "winners": {
-        "category": "Remise de prix",
-        "title": "Nos lauréats",
-        "alt": "Lauréats posant avec leurs trophées sur scène"
-      },
-      "exhibition": {
-        "category": "Foire Made in Congo",
-        "title": "L'espace exposition",
-        "alt": "Stands sous tentes blanches avec t-shirts J'aime RDC dans l'espace exposition de la foire"
-      }
-    }
+    "description": "Foires entrepreneuriales, panels d’experts, ateliers et remises de prix : retour en images sur les activités que nous avons menées aux côtés des entrepreneurs congolais.",
+    "galleryLabel": "Galerie de nos réalisations"
   },
   "viewer": {
     "previous": "Photo précédente",
@@ -258,109 +186,32 @@
   "panelists": {
     "eyebrow": "Ils ont répondu présent",
     "title": "Nos panélistes et intervenants",
-    "description": "Experts, chefs d'entreprise et acteurs de l'écosystème : merci à toutes celles et ceux qui ont partagé leur expérience lors des activités organisées par TADI LEWA GROUP.",
+    "description": "Experts, chefs d’entreprise et acteurs de l’écosystème : merci à toutes celles et ceux qui ont partagé leur expérience lors des activités organisées par TADI LEWA GROUP.",
     "defaultName": "Panéliste",
-    "event": "Foire Made in Congo · 2e édition",
-    "items": {
-      "p01": "Un panéliste partage son expérience lors d'un débat sur scène",
-      "p02": "Un intervenant en costume sombre prend la parole au micro",
-      "p03": "Un intervenant en veste blanche répond aux questions du public",
-      "p04": "Un panéliste en costume clair s'exprime au micro",
-      "p05": "Un intervenant en chemise violette échange avec la salle",
-      "p06": "Une panéliste prend la parole lors d'un débat",
-      "p07": "Un intervenant à lunettes partage son point de vue",
-      "p08": "Un orateur s'adresse au public depuis le pupitre",
-      "p09": "Un panéliste répond au micro face au public",
-      "p10": "Une intervenante s'adresse au public au micro",
-      "p11": "Une oratrice prend la parole au pupitre de la foire",
-      "p12": "Un panéliste intervient lors d'une table ronde"
-    }
+    "event": "Foire MADE IN CONGO · 2e édition"
   },
   "entrepreneursGallery": {
-    "eyebrow": "Made in Congo",
+    "eyebrow": "MADE IN CONGO",
     "title": "Nos entrepreneurs et leurs produits",
-    "description": "Boissons, cosmétiques, mode, bijoux : découvrez quelques-uns des entrepreneurs que nous accompagnons et le savoir-faire congolais qu'ils ont présenté lors de nos foires.",
+    "description": "Boissons, cosmétiques, mode, bijoux : découvrez quelques-uns des entrepreneurs que nous accompagnons et le savoir-faire congolais qu’ils ont présenté lors de nos foires.",
     "filterLabel": "Filtrer les produits par secteur",
     "allFilter": "Tous",
     "sectors": {
-      "alimentation": "Boissons & alimentation",
-      "beaute": "Beauté & bien-être",
-      "mode": "Mode & accessoires"
-    },
-    "items": {
-      "liqueur": {
-        "title": "Liqueur artisanale",
-        "text": "Une entrepreneuse présente sa liqueur locale.",
-        "alt": "Une entrepreneuse en chemisier rose présente une bouteille de liqueur artisanale"
-      },
-      "munkoyo": {
-        "title": "Munkoyo",
-        "text": "Boisson traditionnelle mise en bouteille.",
-        "alt": "Bouteille de Munkoyo et verre servi sur une table"
-      },
-      "tropikin": {
-        "title": "Tropikin",
-        "text": "Jus naturels et rafraîchissants.",
-        "alt": "Stand Tropikin avec ses jus et son affiche de prix"
-      },
-      "mkCocktail": {
-        "title": "MK Cocktail",
-        "text": "Cocktails et boissons fraîches sur place.",
-        "alt": "Stand MK Cocktail avec jus, gobelets et pancarte"
-      },
-      "freewoman": {
-        "title": "Freewoman",
-        "text": "Serviettes hygiéniques confortables.",
-        "alt": "Kakémono Freewoman présentant des serviettes hygiéniques"
-      },
-      "cosmetics": {
-        "title": "Soins et cosmétiques",
-        "text": "Conseils et démonstration aux visiteuses.",
-        "alt": "Une exposante présente ses produits cosmétiques à des visiteuses"
-      },
-      "skincare": {
-        "title": "Soins du corps",
-        "text": "Une gamme complète de produits de soin.",
-        "alt": "Table garnie de laits, crèmes et produits de soin"
-      },
-      "perfumes": {
-        "title": "Parfums",
-        "text": "Coffrets et fragrances en vitrine.",
-        "alt": "Coffrets de parfums exposés sur un stand"
-      },
-      "wax": {
-        "title": "Sacs en wax",
-        "text": "Maroquinerie aux motifs africains.",
-        "alt": "Stand de sacs et pochettes aux tissus wax colorés"
-      },
-      "kendoWax": {
-        "title": "Kendo Wax",
-        "text": "Chapeaux et éventails en wax.",
-        "alt": "Chapeaux et éventails en wax sur le stand Kendo Wax"
-      },
-      "bridal": {
-        "title": "Robes de mariée",
-        "text": "Création de robes sur mesure.",
-        "alt": "Deux robes de mariée blanches exposées sur des mannequins"
-      },
-      "jewellery": {
-        "title": "Bijoux",
-        "text": "Colliers et parures dorées.",
-        "alt": "Colliers et bijoux dorés dans des écrins rouges"
-      }
+      "alimentation": "Boissons & alimentation",
+      "beaute": "Beauté & bien-être",
+      "mode": "Mode & accessoires"
     }
   },
   "travelPage": {
     "meta": {
       "title": "Voyages",
-      "description": "Voyages touristiques, d'affaires et d'études : TADI LEWA GROUP organise et vous accompagne de la préparation au retour."
+      "description": "Voyages touristiques, d’affaires et d’études : TADI LEWA GROUP organise et vous accompagne de la préparation au retour."
     },
     "header": {
       "crumb": "Voyages",
       "titleStart": "Voyagez avec",
-      "titleHighlight": "TADI LEWA GROUP",
-      "description": "Découverte, affaires ou études : nous organisons votre voyage et vous accompagnons à chaque étape, en RDC comme à l'étranger.",
-      "imageAlt": "Un voyageur au bord du lac Kivu, entouré de verdure",
+      "titleHighlight": "TADI LEWA GROUP",
+      "description": "Découverte, affaires ou études : nous organisons votre voyage et vous accompagnons à chaque étape, en RDC comme à l’étranger.",
       "anchorsLabel": "Nos formules de voyage"
     },
     "offers": {
@@ -371,41 +222,38 @@
         "tourisme": {
           "label": "Tourisme",
           "title": "Voyages touristiques",
-          "text": "Partez à la découverte de la RDC et de ses merveilles : Kinshasa, le lac Kivu, les parcs et les sites culturels, avec un programme clé en main.",
+          "text": "Partez à la découverte de la RDC et de ses merveilles : Kinshasa, le lac Kivu, les parcs et les sites culturels, avec un programme clé en main.",
           "features": [
             "Circuits et séjours sur mesure",
             "Hébergement et transport organisés",
             "Visites guidées et activités culturelles",
             "Voyages en famille ou en groupe"
           ],
-          "cta": "Préparer mon séjour",
-          "alt": "La cathédrale Notre-Dame du Congo à Kinshasa sous un ciel bleu"
+          "cta": "Préparer mon séjour"
         },
         "affaires": {
-          "label": "Affaires & entrepreneuriat",
-          "title": "Voyages d'affaires et d'entrepreneuriat",
-          "text": "Missions de prospection, salons, foires et rencontres B2B : nous préparons vos déplacements pour développer votre réseau et vos marchés.",
+          "label": "Affaires & entrepreneuriat",
+          "title": "Voyages d’affaires et d’entrepreneuriat",
+          "text": "Missions de prospection, salons, foires et rencontres B2B : nous préparons vos déplacements pour développer votre réseau et vos marchés.",
           "features": [
             "Participation aux salons et foires",
             "Rendez-vous avec partenaires et institutions",
-            "Missions de prospection à l'étranger",
+            "Missions de prospection à l’étranger",
             "Logistique et agenda pris en charge"
           ],
-          "cta": "Organiser ma mission",
-          "alt": "Deux membres de l'équipe devant le siège de la FEC à Kinshasa"
+          "cta": "Organiser ma mission"
         },
         "etudes": {
           "label": "Études",
-          "title": "Voyages d'études",
-          "text": "Étudier à l'étranger ou participer à un programme de formation : nous vous guidons dans le choix, les démarches et l'installation.",
+          "title": "Voyages d’études",
+          "text": "Étudier à l’étranger ou participer à un programme de formation : nous vous guidons dans le choix, les démarches et l’installation.",
           "features": [
-            "Orientation et choix de l'établissement",
-            "Dossier d'admission et demande de visa",
+            "Orientation et choix de l’établissement",
+            "Dossier d’admission et demande de visa",
             "Billets, logement et assurance",
-            "Accueil et suivi à l'arrivée"
+            "Accueil et suivi à l’arrivée"
           ],
-          "cta": "Préparer mon projet d'études",
-          "alt": "Deux participantes échangent autour d'une table lors d'une séance de préparation"
+          "cta": "Préparer mon projet d’études"
         }
       }
     },
@@ -418,11 +266,11 @@
         },
         "paperwork": {
           "title": "Formalités simplifiées",
-          "text": "Visa, billets et dossiers : on s'en occupe."
+          "text": "Visa, billets et dossiers : on s’en occupe."
         },
         "network": {
           "title": "Un réseau de confiance",
-          "text": "Partenaires sélectionnés en RDC et à l'étranger."
+          "text": "Partenaires sélectionnés en RDC et à l’étranger."
         },
         "support": {
           "title": "Accompagnement",
@@ -444,76 +292,38 @@
         },
         "formalities": {
           "title": "Formalités",
-          "text": "Visa, réservations, assurance : nous préparons tout le dossier."
+          "text": "Visa, réservations, assurance : nous préparons tout le dossier."
         },
         "onSite": {
           "title": "Départ et suivi",
-          "text": "Nous restons joignables pendant tout le voyage, jusqu'au retour."
+          "text": "Nous restons joignables pendant tout le voyage, jusqu’au retour."
         }
       }
     },
     "gallery": {
       "eyebrow": "En images",
       "title": "Nos voyages en images",
-      "description": "Quelques souvenirs de déplacements, de découvertes et de missions menés par notre équipe.",
-      "items": {
-        "lake": {
-          "title": "Au bord du lac Kivu",
-          "place": "Est de la RDC",
-          "alt": "Un voyageur debout sur un rocher face au lac Kivu"
-        },
-        "cathedral": {
-          "title": "Notre-Dame du Congo",
-          "place": "Kinshasa",
-          "alt": "La cathédrale Notre-Dame du Congo à Kinshasa"
-        },
-        "hotel": {
-          "title": "Art et culture",
-          "place": "Hôtel à Kinshasa",
-          "alt": "Un voyageur devant une grande fresque colorée dans le hall d'un hôtel"
-        },
-        "lodge": {
-          "title": "Escale nature",
-          "place": "Lodge en RDC",
-          "alt": "Un voyageur dans le jardin verdoyant d'un lodge"
-        },
-        "businessVisit": {
-          "title": "Mission d'affaires",
-          "place": "Siège de la FEC, Kinshasa",
-          "alt": "Deux membres de l'équipe devant le siège de la Fédération des Entreprises du Congo"
-        },
-        "transport": {
-          "title": "Transport organisé",
-          "place": "Déplacements en groupe",
-          "alt": "Un minibus blanc prêt pour un transfert de groupe"
-        }
-      }
+      "description": "Quelques souvenirs de déplacements, de découvertes et de missions menés par notre équipe."
     },
     "cta": {
       "title": "Prêt à préparer votre voyage ?",
-      "description": "Parlez-nous de votre projet : nous revenons vers vous avec un programme et un devis adaptés.",
+      "description": "Parlez-nous de votre projet : nous revenons vers vous avec un programme et un devis adaptés.",
       "button": "Demander un devis"
     }
   },
   "partnersSection": {
     "eyebrow": "Partenaires",
     "title": "Ils nous font confiance",
-    "description": "Entreprises, institutions et acteurs de l'écosystème : nos partenaires nous aident à faire grandir les entrepreneurs congolais.",
+    "description": "Entreprises, institutions et acteurs de l’écosystème : nos partenaires nous aident à faire grandir les entrepreneurs congolais.",
     "listLabel": "Logos de nos partenaires",
-    "joinText": "Vous souhaitez soutenir l'entrepreneuriat congolais ?",
+    "joinText": "Vous souhaitez soutenir l’entrepreneuriat congolais ?",
     "joinCta": "Devenir partenaire"
   },
   "statsSection": {
-    "label": "TADI LEWA GROUP en chiffres",
-    "items": {
-      "editions": "Éditions Made in Congo",
-      "exhibitors": "Exposants accompagnés",
-      "speakers": "Panélistes et intervenants",
-      "participants": "Participants à nos événements"
-    }
+    "label": "TADI LEWA GROUP en chiffres"
   },
   "newsSection": {
-    "eyebrow": "Actualités & Publications",
+    "eyebrow": "Actualités & Publications",
     "title": "Restez informés de nos activités",
     "all": "Toutes les publications"
   },
@@ -526,40 +336,14 @@
     },
     "allFilter": "Tous",
     "featured": "À la une",
-    "noDate": "[Date]",
-    "items": {
-      "presentation-equipe": {
-        "title": "Présentation de l'équipe",
-        "excerpt": "Une équipe dynamique et engagée pour porter plus loin la vision de TADI LEWA GROUP SARLU."
-      },
-      "made-in-congo-2": {
-        "title": "MADE IN CONGO – 2e édition",
-        "excerpt": "La foire entrepreneuriale qui met en valeur le savoir-faire congolais."
-      },
-      "preparation-entrepreneurs": {
-        "title": "Préparation avec nos entrepreneurs",
-        "excerpt": "Séances de travail pour préparer les exposants à la foire."
-      },
-      "intervenants": {
-        "title": "Nos intervenants",
-        "excerpt": "Des experts et personnalités engagés pour partager leur expérience."
-      },
-      "foire-conference": {
-        "title": "Foire entrepreneuriale & conférence : un succès collectif",
-        "excerpt": "Retour sur une journée riche en échanges, rencontres et opportunités."
-      },
-      "merci-equipe": {
-        "title": "Derrière chaque succès, une équipe extraordinaire",
-        "excerpt": "Merci à toute l'équipe qui a rendu ces événements possibles."
-      },
-      "prochain-projet": {
-        "title": "[Titre du prochain projet]",
-        "excerpt": "[Présentez ici le prochain événement ou projet du groupe.]"
-      }
-    },
+    "noDate": "Date à venir",
     "featuredLabel": "Publication à la une",
     "listTitle": "Toutes les publications",
     "filterLabel": "Filtrer les publications par catégorie",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
     "emptyTitle": "Aucune publication dans cette catégorie",
     "emptyText": "Revenez bientôt ou consultez toutes nos publications."
   },
@@ -567,27 +351,27 @@
     "home": {
       "titleStart": "Vous avez un projet ?",
       "titleEnd": "Parlons-en.",
-      "description": "Prenez rendez-vous avec notre équipe et bâtissons ensemble un avenir entrepreneurial prospère."
+      "description": "Prenez rendez-vous : nous faisons le point sur votre projet et vous proposons l’accompagnement adapté."
     },
     "join": {
-      "title": "Envie de rejoindre l'équipe ?",
-      "description": "Stages, bénévolat ou collaborations : envoyez-nous votre candidature et parlez-nous de votre motivation.",
+      "title": "Envie de rejoindre l’équipe ?",
+      "description": "Stages, bénévolat ou collaborations : envoyez-nous votre candidature et parlez-nous de votre motivation.",
       "cta": "Envoyer ma candidature",
-      "subject": "Candidature – TADI LEWA GROUP"
+      "subject": "Candidature – TADI LEWA GROUP"
     },
     "about": {
-      "title": "Rejoignez l'aventure TADI LEWA",
-      "description": "Entrepreneur, entreprise ou partenaire : construisons ensemble les réussites de demain."
+      "title": "Rejoignez l’aventure TADI LEWA",
+      "description": "Entrepreneur, entreprise ou partenaire : parlons de ce que nous pouvons construire ensemble."
     },
     "services": {
       "title": "Quel service vous correspond ?",
-      "description": "Un premier échange permet de définir ensemble l'accompagnement adapté à votre projet."
+      "description": "Un premier échange permet de définir ensemble l’accompagnement adapté à votre projet."
     }
   },
   "contactSection": {
     "eyebrow": "Contacts",
     "title": "Venez nous rencontrer",
-    "description": "Ensemble, construisons un avenir meilleur à travers l'innovation et le partenariat durable.",
+    "description": "Une question, un projet ? Écrivez-nous ou passez nous voir à nos bureaux.",
     "formTitle": "Envoyez-nous un message"
   },
   "form": {
@@ -598,11 +382,24 @@
     "emailPlaceholder": "vous@exemple.com",
     "subject": "Objet",
     "subjectPlaceholder": "Choisissez un objet",
+    "partnership": "Type de partenariat",
+    "partnershipPlaceholder": "Choisissez un type",
     "message": "Message",
-    "messagePlaceholder": "Parlez-nous de votre projet...",
+    "messagePlaceholder": "Parlez-nous de votre projet…",
     "send": "Envoyer le message",
     "sendRequest": "Envoyer ma demande",
     "profile": "Vous êtes",
+    "lastName": "Nom",
+    "lastNamePlaceholder": "Votre nom",
+    "postName": "Post-nom",
+    "postNamePlaceholder": "Votre post-nom",
+    "firstName": "Prénom",
+    "firstNamePlaceholder": "Votre prénom",
+    "optional": "facultatif",
+    "company": "Nom de l’entreprise",
+    "companyPlaceholder": "Ex. Savonnerie Lewa",
+    "organization": "Nom de l’entreprise ou de l’organisation",
+    "organizationPlaceholder": "Ex. Fondation Lewa",
     "date": "Date souhaitée",
     "datePlaceholder": "Choisir une date",
     "subjects": {
@@ -612,77 +409,104 @@
       "partenariat": "Partenariat",
       "formation": "Formation",
       "voyage": "Voyage",
+      "sponsor": "Sponsor ou financement",
+      "institution": "Institution ou ONG",
+      "media": "Média et communication",
+      "fournisseur": "Fournisseur ou logistique",
       "autre": "Autre"
     },
     "profiles": {
-      "entrepreneur": "Entrepreneur",
-      "entreprise": "Entreprise",
+      "exposant": "Exposant",
       "partenaire": "Partenaire",
       "autre": "Autre"
     },
     "errors": {
+      "profileRequired": "Choisissez une rubrique",
+      "companyRequired": "Indiquez le nom de votre entreprise",
+      "organizationRequired": "Indiquez le nom de votre organisation",
+      "companyTooLong": "Nom trop long (100 caractères maximum)",
       "nameRequired": "Indiquez votre nom",
+      "firstNameRequired": "Indiquez votre prénom",
+      "namePartTooLong": "Trop long (50 caractères maximum)",
       "phoneTooShort": "Numéro trop court",
       "emailInvalid": "Adresse email invalide",
       "subjectRequired": "Choisissez un objet",
+      "partnershipRequired": "Choisissez un type de partenariat",
       "messageTooShort": "Message trop court",
-      "invalid": "Certains champs sont invalides."
+      "invalid": "Certains champs sont invalides.",
+      "nameTooLong": "Nom trop long (100 caractères maximum)",
+      "phoneInvalid": "Numéro invalide (chiffres, espaces et + uniquement)",
+      "messageTooLong": "Message trop long (5 000 caractères maximum)",
+      "tooMany": "Trop d’envois en peu de temps. Réessayez dans quelques minutes.",
+      "unavailable": "Envoi impossible pour le moment. Réessayez dans quelques minutes."
     },
     "messageSent": "Merci, votre message est envoyé",
     "messageSentText": "Notre équipe vous répond au plus vite.",
     "requestSent": "Merci, votre demande est envoyée",
-    "requestSentText": "Notre équipe vous recontacte pour confirmer le rendez-vous."
+    "requestSentText": "Notre équipe vous recontacte pour confirmer le rendez-vous.",
+    "exhibitorSentText": "Notre équipe vous répond par email."
   },
   "newsletter": {
     "title": "Ne manquez aucune actualité",
-    "text": "Recevez nos annonces d'événements, de formations et d'opportunités directement par email.",
+    "text": "Recevez nos annonces d’événements, de formations et d’opportunités directement par email.",
     "label": "Adresse email",
     "placeholder": "Votre adresse email",
-    "submit": "S'abonner",
+    "submit": "S’abonner",
     "success": "Merci, vous êtes bien inscrit(e)",
     "successText": "Vous recevrez nos prochaines annonces par email."
+  },
+  "unsubscribePage": {
+    "title": "Se désabonner de la newsletter",
+    "text": "Vous ne recevrez plus nos messages par email. Vous pourrez vous réabonner à tout moment depuis le site.",
+    "confirm": "Confirmer le désabonnement",
+    "doneTitle": "Vous êtes désabonné(e)",
+    "doneText": "Nous ne vous enverrons plus de newsletter.",
+    "invalidTitle": "Ce lien n’est pas valable",
+    "invalidText": "Ouvrez le lien placé en bas du dernier email reçu, ou écrivez-nous : nous retirerons votre adresse.",
+    "unavailable": "Désabonnement impossible pour le moment. Réessayez dans quelques minutes.",
+    "backHome": "Retour à l’accueil"
   },
   "about": {
     "meta": {
       "title": "À propos",
-      "description": "Découvrez qui nous sommes, ce qui nous anime et l'équipe qui porte chaque jour la vision de TADI LEWA GROUP SARLU."
+      "description": "Qui nous sommes, nos valeurs et l’équipe qui organise MADE IN CONGO et accompagne les entrepreneurs à Kinshasa."
     },
     "header": {
       "crumb": "À propos",
-      "titleStart": "Bâtir ensemble un avenir",
-      "titleHighlight": "entrepreneurial et prospère",
-      "description": "Découvrez qui nous sommes, ce qui nous anime et l'équipe qui porte chaque jour la vision de TADI LEWA GROUP SARLU."
+      "titleStart": "Au service des",
+      "titleHighlight": "entrepreneurs congolais",
+      "description": "Qui nous sommes, nos valeurs et l’équipe qui organise MADE IN CONGO et accompagne les entrepreneurs à Kinshasa."
     },
     "intro": {
       "eyebrow": "Qui sommes-nous",
-      "title": "Un groupe congolais au service de l'entrepreneuriat",
+      "title": "Un groupe congolais au service de l’entrepreneuriat",
       "paragraphs": [
-        "TADI LEWA GROUP SARLU est une société basée à Kinshasa, dans la commune de Ngaliema. Nous accompagnons les porteurs de projets, les jeunes entrepreneurs et les entreprises qui veulent grandir, en leur apportant conseil, formation, visibilité et opportunités de partenariat.",
+        "TADI LEWA GROUP SARLU est une société basée à Kinshasa, dans la commune de Ngaliema. Nous accompagnons les porteurs de projets, les jeunes entrepreneurs et les entreprises qui veulent grandir, en leur apportant conseil, formation, visibilité et opportunités de partenariat.",
         "À travers nos événements, comme la foire entrepreneuriale MADE IN CONGO, nous créons des espaces de rencontre entre entrepreneurs, experts et partenaires pour faire émerger des projets à fort impact.",
-        "[Ajoutez ici l'année de création, le nom du fondateur et l'histoire de l'entreprise.]"
+        "[Ajoutez ici l’année de création, le nom du fondateur et l’histoire de l’entreprise.]"
       ],
       "services": "Nos services",
       "write": "Nous écrire"
     },
     "purpose": {
-      "eyebrow": "Notre raison d'être",
+      "eyebrow": "Notre raison d’être",
       "title": "Mission, vision et ambition",
       "mission": {
         "title": "Notre mission",
-        "text": "Accompagner les entrepreneurs et les entreprises de la RDC par le conseil, la formation et l'appui, afin de transformer les idées en projets viables et durables."
+        "text": "Accompagner les entrepreneurs et les entreprises de la RDC par le conseil, la formation et l’appui, afin de transformer les idées en projets viables et durables."
       },
       "vision": {
         "title": "Notre vision",
-        "text": "Être un partenaire de confiance pour le développement durable, et un acteur de référence de l'écosystème entrepreneurial congolais."
+        "text": "Être un partenaire de confiance pour le développement durable, et un acteur de référence de l’écosystème entrepreneurial congolais."
       },
       "ambition": {
         "title": "Notre ambition",
-        "text": "Contribuer à un Congo prospère en multipliant les entreprises solides, créatrices d'emplois et de valeur pour leurs communautés."
+        "text": "Contribuer à un Congo prospère en multipliant les entreprises solides, créatrices d’emplois et de valeur pour leurs communautés."
       }
     },
     "values": {
       "eyebrow": "Nos valeurs",
-      "title": "Ce qui guide chacune de nos actions",
+      "title": "Ce qui guide notre travail",
       "intro": "Quatre engagements que nous partageons avec nos entrepreneurs, nos partenaires et nos équipes.",
       "items": {
         "innovation": {
@@ -706,11 +530,12 @@
     "founder": {
       "eyebrow": "Le mot du fondateur",
       "photoPlaceholder": "[Photo du fondateur]",
-      "portrait": "Portrait de {name}"
+      "portrait": "Portrait de {name}",
+      "role": "{role}, TADI LEWA GROUP SARLU"
     },
     "members": {
       "eyebrow": "Les membres",
-      "title": "Les femmes et les hommes de TADI LEWA",
+      "title": "Les femmes et les hommes de TADI LEWA",
       "filterLabel": "Filtrer les membres par pôle",
       "all": "Tous",
       "viewProfile": "Voir le profil",
@@ -718,24 +543,24 @@
     },
     "inAction": {
       "eyebrow": "Sur le terrain",
-      "title": "L'équipe en action",
-      "galleryLabel": "Photos de l'équipe sur le terrain",
+      "title": "L’équipe en action",
+      "galleryLabel": "Photos de l’équipe sur le terrain",
       "captions": {
         "conference": "Foire entrepreneuriale",
         "training": "Préparation des entrepreneurs",
         "speakers": "Nos intervenants",
         "fair": "MADE IN CONGO",
-        "team": "Présentation de l'équipe"
+        "team": "Présentation de l’équipe"
       },
-      "valuesLabel": "Nos valeurs d'équipe",
+      "valuesLabel": "Nos valeurs d’équipe",
       "values": {
         "spirit": {
-          "title": "Esprit d'équipe",
+          "title": "Esprit d’équipe",
           "text": "Chaque réussite est collective."
         },
         "proximity": {
           "title": "Proximité",
-          "text": "À l'écoute de chaque entrepreneur."
+          "text": "À l’écoute de chaque entrepreneur."
         },
         "rigour": {
           "title": "Exigence",
@@ -754,16 +579,16 @@
       "upcoming": "À venir",
       "items": {
         "creation": {
-          "title": "Création de TADI LEWA GROUP SARLU",
+          "title": "Création de TADI LEWA GROUP SARLU",
           "text": "[Racontez la naissance du projet et les premières actions menées.]"
         },
         "madeInCongo": {
-          "title": "MADE IN CONGO – 2e édition",
+          "title": "MADE IN CONGO – 2e édition",
           "text": "La foire entrepreneuriale réunit entrepreneurs, intervenants et partenaires autour du savoir-faire congolais."
         },
         "fair": {
-          "title": "Foire entrepreneuriale & conférence",
-          "text": "Un succès collectif porté par nos entrepreneurs, nos intervenants et toute l'équipe."
+          "title": "Foire entrepreneuriale & conférence",
+          "text": "Un succès collectif porté par nos entrepreneurs, nos intervenants et toute l’équipe."
         },
         "next": {
           "title": "[Prochain grand projet]",
@@ -773,70 +598,23 @@
     }
   },
   "team": {
-    "founder": {
-      "name": "[Nom du fondateur]",
-      "role": "Fondateur & Gérant, TADI LEWA GROUP SARLU",
-      "message": "[Le message du fondateur : sa conviction, pourquoi il a créé TADI LEWA GROUP et ce qu'il souhaite apporter aux entrepreneurs congolais.]"
-    },
     "poles": {
       "direction": "Direction",
       "programmes": "Programmes",
       "evenements": "Événements",
       "communication": "Communication"
-    },
-    "members": {
-      "fondateur": {
-        "name": "[Nom et prénom]",
-        "role": "Fondateur & Gérant",
-        "bio": "[Parcours, expertise et rôle dans le groupe.]"
-      },
-      "operations": {
-        "name": "[Nom et prénom]",
-        "role": "[Directeur(trice) des opérations]",
-        "bio": "[Parcours, expertise et rôle dans le groupe.]"
-      },
-      "accompagnement": {
-        "name": "[Nom et prénom]",
-        "role": "[Responsable accompagnement]",
-        "bio": "[Suivi et coaching des entrepreneurs.]"
-      },
-      "formation": {
-        "name": "[Nom et prénom]",
-        "role": "[Formateur(trice)]",
-        "bio": "[Animation des sessions de formation.]"
-      },
-      "evenements": {
-        "name": "[Nom et prénom]",
-        "role": "[Responsable événements]",
-        "bio": "[Organisation de MADE IN CONGO et des foires.]"
-      },
-      "partenariats": {
-        "name": "[Nom et prénom]",
-        "role": "[Chargé(e) des partenariats]",
-        "bio": "[Relations avec les sponsors et partenaires.]"
-      },
-      "communication": {
-        "name": "[Nom et prénom]",
-        "role": "[Responsable communication]",
-        "bio": "[Réseaux sociaux, image et relations presse.]"
-      },
-      "photo-video": {
-        "name": "[Nom et prénom]",
-        "role": "[Photographe / vidéaste]",
-        "bio": "[Couverture des événements et contenus.]"
-      }
     }
   },
   "servicesPage": {
     "meta": {
       "title": "Nos services",
-      "description": "Conseil, formation, solutions pour entreprises et partenariats : un accompagnement complet, de l'idée jusqu'à la croissance."
+      "description": "Conseil, formation, solutions pour entreprises et partenariats : un accompagnement complet, de l’idée jusqu’à la croissance."
     },
     "header": {
       "crumb": "Services",
       "titleStart": "Des services pour",
       "titleHighlight": "faire grandir vos projets",
-      "description": "Conseil, formation, solutions pour entreprises et partenariats : un accompagnement complet, de l'idée jusqu'à la croissance."
+      "description": "Conseil, formation, solutions pour entreprises et partenariats : un accompagnement complet, de l’idée jusqu’à la croissance."
     },
     "anchorsLabel": "Accès rapide aux services",
     "anchors": {
@@ -852,14 +630,14 @@
       "steps": {
         "contact": {
           "title": "Prise de contact",
-          "text": "Vous nous présentez votre projet lors d'un premier rendez-vous."
+          "text": "Vous nous présentez votre projet lors d’un premier rendez-vous."
         },
         "diagnosis": {
           "title": "Diagnostic",
           "text": "Nous analysons vos besoins, vos forces et les points à renforcer."
         },
         "plan": {
-          "title": "Plan d'action",
+          "title": "Plan d’action",
           "text": "Nous construisons ensemble une feuille de route claire et réaliste."
         },
         "followUp": {
@@ -871,18 +649,18 @@
     "training": {
       "eyebrow": "Formation",
       "title": "Nos thématiques de formation",
-      "intro": "Des sessions pratiques, en groupe ou en entreprise. [Précisez les dates, durées et tarifs.]",
+      "intro": "Des sessions pratiques, en groupe ou en entreprise. Dates, durées et tarifs sur demande.",
       "topics": {
         "entrepreneurship": {
           "title": "Entrepreneuriat",
-          "text": "Passer de l'idée au projet viable."
+          "text": "Passer de l’idée au projet viable."
         },
         "finance": {
-          "title": "Gestion & finances",
+          "title": "Gestion & finances",
           "text": "Tenir ses comptes et piloter son activité."
         },
         "marketing": {
-          "title": "Marketing & vente",
+          "title": "Marketing & vente",
           "text": "Trouver et fidéliser ses clients."
         },
         "digital": {
@@ -903,28 +681,28 @@
       "title": "Questions fréquentes",
       "items": {
         "beneficiaires": {
-          "question": "Qui peut bénéficier de vos services ?",
+          "question": "Qui peut bénéficier de vos services ?",
           "answer": "Les porteurs de projets, les jeunes entrepreneurs, les PME et les organisations qui souhaitent se développer en RDC."
         },
         "premier-rendez-vous": {
-          "question": "Comment se déroule le premier rendez-vous ?",
-          "answer": "Vous nous présentez votre projet, puis nous analysons ensemble vos besoins pour définir l'accompagnement adapté. [Précisez la durée et le lieu du rendez-vous.]"
+          "question": "Comment se déroule le premier rendez-vous ?",
+          "answer": "Vous nous présentez votre projet, puis nous analysons ensemble vos besoins pour définir l’accompagnement adapté."
         },
         "tarifs": {
-          "question": "Quels sont vos tarifs ?",
-          "answer": "[Indiquez ici vos tarifs ou votre façon de les établir.] Contactez-nous pour recevoir une offre adaptée à votre projet."
+          "question": "Quels sont vos tarifs ?",
+          "answer": "Nos tarifs dépendent de la nature et de la durée de l’accompagnement. Contactez-nous pour recevoir une offre adaptée à votre projet."
         },
         "evenements": {
-          "question": "Comment participer à vos événements ?",
-          "answer": "Nos événements, comme la foire MADE IN CONGO, sont annoncés dans nos actualités et sur Facebook. [Précisez les modalités d'inscription.]"
+          "question": "Comment participer à vos événements ?",
+          "answer": "Nos événements, comme la foire MADE IN CONGO, sont annoncés dans nos actualités et sur Facebook. Pour y participer, comme exposant ou comme visiteur, contactez-nous."
         }
       }
     }
   },
   "newsPage": {
     "meta": {
-      "title": "Actualités & Publications",
-      "description": "Restez informés des activités, événements et réalisations de TADI LEWA GROUP SARLU."
+      "title": "Actualités & Publications",
+      "description": "Restez informés des activités, événements et réalisations de TADI LEWA GROUP SARLU."
     },
     "header": {
       "crumb": "Actualités",
@@ -937,44 +715,21 @@
   "contactPage": {
     "meta": {
       "title": "Contact",
-      "description": "Une question, un projet ou une envie de partenariat ? Prenez rendez-vous avec TADI LEWA GROUP SARLU à Kinshasa."
+      "description": "Une question, un projet ou une envie de partenariat ? Prenez rendez-vous avec TADI LEWA GROUP SARLU à Kinshasa."
     },
     "header": {
       "crumb": "Contact",
       "titleStart": "Parlons de",
       "titleHighlight": "votre projet",
-      "description": "Une question, un projet ou une envie de partenariat ? Notre équipe vous répond et vous reçoit du lundi au samedi."
+      "description": "Une question, un projet ou une envie de partenariat ? Notre équipe vous répond et vous reçoit dans ses bureaux."
     },
     "cardsLabel": "Nos coordonnées",
-    "formTitle": "Prendre rendez-vous",
+    "formTitle": "Envoyer une demande",
     "formIntro": "Remplissez ce formulaire, nous vous répondons au plus vite.",
-    "mapTitle": "Carte : TADI LEWA GROUP SARLU, 43 Bis, Avenue Colonel Mpia, Kinshasa",
+    "mapTitle": "Carte : TADI LEWA GROUP SARLU, {address}",
     "directions": "Itinéraire",
     "directionsHint": "(Google Maps, nouvel onglet)",
     "directTitle": "Écrivez-nous directement",
     "directText": "Pour une réponse rapide, contactez-nous sur WhatsApp ou suivez nos actualités."
-  },
-  "images": {
-    "hero": "Lauréats et organisateurs réunis sur scène lors de la foire Made in Congo",
-    "vision": "Une salle comble suit les interventions de la foire entrepreneuriale",
-    "teamEvent": "L'équipe d'accueil distribue les programmes aux participants de la foire",
-    "teamStand": "Deux membres de l'équipe tiennent le stand TADI LEWA GROUP",
-    "teamWelcome": "Une coordinatrice de l'équipe accueille les invités",
-    "aboutHeader": "Trois membres de l'équipe devant la banderole Made in Congo",
-    "aboutMain": "Séance de travail avec des entrepreneurs autour d'une grande table",
-    "aboutSecondary": "Un participant travaille sur son ordinateur pendant un atelier",
-    "servicesHeader": "Atelier d'accompagnement avec un groupe d'entrepreneurs",
-    "serviceEntrepreneurs": "Une entrepreneuse présente sa bouteille de liqueur locale",
-    "serviceEntreprises": "Échange de conseils entre deux participants lors d'un atelier",
-    "servicePartenariats": "Deux représentants devant le siège de la FEC à Kinshasa",
-    "contactHeader": "Le stand TADI LEWA GROUP et ses casquettes Made in Congo",
-    "newsTeam": "Photo de groupe des lauréats sur scène",
-    "newsMadeInCongo": "Banderole d'accueil de la foire entrepreneuriale Made in Congo, 2e édition, avec les logos des partenaires",
-    "newsFair": "Exposants derrière leur stand de mode et d'accessoires en wax",
-    "newsTraining": "Entrepreneurs réunis pour une séance de formation",
-    "newsSpeakers": "Une intervenante prend la parole au pupitre",
-    "newsConference": "Le public assiste à un panel de la foire entrepreneuriale",
-    "newsArchives": "Un grand groupe de participants réuni sur scène",
-    "newsUpcoming": "La scène de la foire Made in Congo prête à accueillir les panels"
   }
 }

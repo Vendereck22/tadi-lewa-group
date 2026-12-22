@@ -20,7 +20,6 @@ import { Link } from "@/i18n/navigation";
 import { isActivePath, navLinks } from "@/lib/data/site";
 import { cn } from "@/lib/utils";
 
-// Menu hamburger affiché sous 1024 px
 export function MobileNav({ pathname }: { pathname: string }) {
   const t = useTranslations("nav");
   const tc = useTranslations("common");
@@ -33,7 +32,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
         </Button>
       </SheetTrigger>
 
-      <SheetContent side="right" className="w-[85vw] max-w-sm gap-0 p-0">
+      <SheetContent side="right" closeLabel={tc("close")} className="w-[85vw] max-w-sm gap-0 p-0">
         <SheetHeader className="border-b px-6 py-5">
           <SheetTitle asChild>
             <div>
@@ -67,7 +66,6 @@ export function MobileNav({ pathname }: { pathname: string }) {
         <Separator />
 
         <div className="flex flex-col items-center gap-5 px-6 py-6">
-          {/* Déjà dans la barre du haut à partir de 640 px */}
           <div className="flex items-center gap-3 sm:hidden">
             <LanguageSwitcher />
             <ModeToggle />

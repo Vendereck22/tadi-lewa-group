@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import { NewsList } from "@/components/sections/news-list";
 import { NewsletterSection } from "@/components/sections/newsletter-section";
 import { FeaturedNewsCard } from "@/components/shared/news-card";
 import { PageHeader } from "@/components/shared/page-header";
-import { news } from "@/lib/data/news";
+import { getPublishedNews } from "@/lib/news";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/actualites">): Promise<Metadata> {
   const { locale } = await params;
@@ -14,11 +13,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/actualit
   return { title: t("title"), description: t("description") };
 }
 
-export default function ActualitesPage({ params }: PageProps<"/[locale]/actualites">) {
-  const { locale } = use(params);
+export default async function ActualitesPage({ params }: PageProps<"/[locale]/actualites">) {
+  const { locale } = await params;
   setRequestLocale(locale);
-  const t = useTranslations("newsPage.header");
-  const tn = useTranslations("news");
+  const t = await getTranslations("newsPage.header");
+  const tn = await getTranslations("news");
+  const news = await getPublishedNews(locale);
   const featured = news.find((item) => item.featured);
 
   return (
@@ -42,7 +42,7 @@ export default function ActualitesPage({ params }: PageProps<"/[locale]/actualit
 
       {/* useSearchParams (filtre ?categorie=) impose une limite Suspense pour le rendu statique */}
       <Suspense>
-        <NewsList />
+        <NewsList news={news} />
       </Suspense>
       <NewsletterSection />
     </main>

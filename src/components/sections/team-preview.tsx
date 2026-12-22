@@ -1,50 +1,41 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { use } from "react";
+import { PagePhoto } from "@/components/shared/page-photo";
 import { SectionHeader } from "@/components/shared/section-header";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { photos } from "@/lib/data/images";
 import { teamPoles } from "@/lib/data/team";
+import { getPagePhotos } from "@/lib/page-photos";
 
 export function TeamPreview() {
   const t = useTranslations("teamPreview");
   const tp = useTranslations("team.poles");
-  const ti = useTranslations("images");
+  const photos = use(getPagePhotos(useLocale()));
 
   return (
     <section className="container-site grid items-center gap-10 pb-16 md:pt-2 md:pb-24 lg:grid-cols-[minmax(0,1.07fr)_minmax(0,1fr)] lg:gap-16">
-      {/* Mosaïque : une grande photo, deux petites dessous */}
       <div className="grid grid-cols-2 gap-3 md:gap-4">
         <div className="col-span-2">
           <AspectRatio ratio={725 / 321} className="overflow-hidden">
-            <Image
-              src={photos.teamEvent.src}
-              alt={ti("teamEvent")}
-              fill
+            <PagePhoto
+              photo={photos.teamEvent}
               sizes="(min-width: 1024px) 620px, 100vw"
-              className="object-cover"
             />
           </AspectRatio>
         </div>
         <AspectRatio ratio={353 / 194} className="overflow-hidden">
-          <Image
-            src={photos.teamStand.src}
-            alt={ti("teamStand")}
-            fill
+          <PagePhoto
+            photo={photos.teamStand}
             sizes="(min-width: 1024px) 300px, 50vw"
-            className="object-cover"
           />
         </AspectRatio>
         <AspectRatio ratio={353 / 194} className="overflow-hidden">
-          <Image
-            src={photos.teamWelcome.src}
-            alt={ti("teamWelcome")}
-            fill
+          <PagePhoto
+            photo={photos.teamWelcome}
             sizes="(min-width: 1024px) 300px, 50vw"
-            className="object-cover"
           />
         </AspectRatio>
       </div>

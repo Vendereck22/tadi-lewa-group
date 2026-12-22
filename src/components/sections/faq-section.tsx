@@ -8,8 +8,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-// Questions et réponses traduites : « servicesPage.faq.items.<id> »
-// (réponses entre crochets : à compléter par l'entreprise)
 const faqs = ["beneficiaires", "premier-rendez-vous", "tarifs", "evenements"];
 
 export function FaqSection() {
@@ -32,7 +30,6 @@ export function FaqSection() {
               value={faq}
               className="rounded-2xl border bg-card px-5 last:border-b md:px-6"
             >
-              {/* Icône + / − de la maquette à la place du chevron de shadcn */}
               <AccordionTrigger className="group items-center py-5 text-base font-semibold hover:no-underline [&>svg:last-child]:hidden">
                 {t(`items.${faq}.question`)}
                 <span aria-hidden="true" className="shrink-0 text-brand">

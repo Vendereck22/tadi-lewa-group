@@ -1,14 +1,14 @@
-import type { PhotoKey } from "@/lib/data/images";
 import { Briefcase, Handshake, Rocket, Users, type LucideIcon } from "lucide-react";
+import type { PagePhotoKey } from "@/lib/data/page-photos";
 
 // Textes traduits : clé « services.<id> » (titre, résumé, description, points, bouton)
 export type Service = {
   id: "entrepreneurs" | "entreprises" | "partenariats";
   /** Icône de la carte de l'accueil */
   icon: LucideIcon;
-  /** Icône de la page Services (la maquette en utilise parfois une autre) */
+  /** Icône de la page Services, si différente */
   pageIcon: LucideIcon;
-  image: PhotoKey;
+  image: PagePhotoKey;
 };
 
 // L'id sert d'ancre sur la page Services (/services#entrepreneurs…)

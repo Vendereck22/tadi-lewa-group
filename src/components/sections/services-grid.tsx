@@ -15,7 +15,6 @@ export function ServicesGrid() {
         </p>
       </div>
 
-      {/* Sur tablette (2 colonnes), la 3e carte prend toute la largeur */}
       <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 md:mt-12 md:gap-6 lg:grid-cols-3 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
         {services.map((service) => (
           <ServiceCard key={service.id} service={service} />

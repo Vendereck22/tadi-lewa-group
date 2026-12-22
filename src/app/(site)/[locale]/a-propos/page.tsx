@@ -13,8 +13,10 @@ import { TeamInAction } from "@/components/sections/team-in-action";
 import { ValuesCards } from "@/components/sections/values-cards";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
-import { photos } from "@/lib/data/images";
-import { contactInfo } from "@/lib/data/site";
+import { getGallery } from "@/lib/galleries";
+import { getPagePhotos } from "@/lib/page-photos";
+import { getContact } from "@/lib/settings";
+import { getTeam } from "@/lib/team";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/a-propos">): Promise<Metadata> {
   const { locale } = await params;
@@ -25,10 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/a-propos
 export default function AProposPage({ params }: PageProps<"/[locale]/a-propos">) {
   const { locale } = use(params);
   setRequestLocale(locale);
+  const [{ founder, members }, panelists, photos, { email }] = use(
+    Promise.all([getTeam(locale), getGallery("PANELISTES", locale), getPagePhotos(locale), getContact(locale)]),
+  );
   const t = useTranslations("about.header");
   const tCta = useTranslations("cta");
   const tc = useTranslations("common");
-  const ti = useTranslations("images");
 
   return (
     <main>
@@ -40,26 +44,25 @@ export default function AProposPage({ params }: PageProps<"/[locale]/a-propos">)
           </>
         }
         description={t("description")}
-        image={{ src: photos.aboutHeader.src, alt: ti("aboutHeader") }}
+        image={photos.aboutHeader}
       />
       <AboutIntro />
       <PurposeSection />
       <ValuesCards />
-      {/* L'équipe (ancienne page /equipe) : lien « Rencontrer l'équipe » → /a-propos#equipe */}
       <div id="equipe" className="scroll-mt-20 border-t">
-        <FounderMessage />
-        <MembersSection />
+        {founder && <FounderMessage founder={founder} />}
+        {members.length > 0 && <MembersSection members={members} />}
         <TeamInAction />
         <CtaBand
           title={tCta("join.title")}
           description={tCta("join.description")}
           ctaLabel={tCta("join.cta")}
-          ctaHref={`mailto:${contactInfo.email}?subject=${encodeURIComponent(tCta("join.subject"))}`}
+          ctaHref={`mailto:${email}?subject=${encodeURIComponent(tCta("join.subject"))}`}
           ctaIcon={Send}
           secondary={{ label: tc("contactUs"), href: "/contact" }}
         />
       </div>
-      <PanelistsGallery />
+      <PanelistsGallery photos={panelists} />
       <HistorySection />
       <CtaBand title={tCta("about.title")} description={tCta("about.description")} />
     </main>
