@@ -46,13 +46,14 @@ export function toContactProfile(value: string): ContactProfile {
 
 // Fiche d'un exposant, modifiable dans l'admin. Le nom réunit le nom, le post-nom et le prénom du
 // formulaire de contact, séparés par une espace.
-export const exhibitorLimits = { name: 3 * exhibitorNameMax + 2, company: 100, phone: phoneLength.max };
+export const exhibitorLimits = { name: 3 * exhibitorNameMax + 2, company: 100, email: 254, phone: phoneLength.max };
 
 const upTo = (max: number) => z.string().trim().max(max, `${max} caractères maximum`);
 
 export const exhibitorSchema = z.object({
   name: upTo(exhibitorLimits.name).min(2, "Indiquez le nom"),
   company: upTo(exhibitorLimits.company),
+  email: z.string().trim().pipe(z.email("Adresse email invalide")).pipe(upTo(exhibitorLimits.email)),
   // Peut rester vide : les premiers exposants se sont inscrits sans numéro
   phone: upTo(exhibitorLimits.phone).refine(
     (value) => value === "" || (value.length >= phoneLength.min && phonePattern.test(value)),

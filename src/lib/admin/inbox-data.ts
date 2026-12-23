@@ -183,9 +183,17 @@ export async function moveAppointment(id: string, profile: ContactProfile) {
   return updated.count > 0;
 }
 
-export async function updateExhibitor(id: string, { name, company, phone }: ExhibitorValues) {
-  const data = { name, company: company || null, phone: phone || null };
-  return (await prisma.appointment.updateMany({ where: { id, profile: "exposant" }, data })).count > 0;
+export async function updateExhibitor(id: string, { name, company, email, phone }: ExhibitorValues) {
+  const data = { name, email, company: company || null, phone: phone || null };
+  const [, updated] = await prisma.$transaction([
+    // Nouvelle adresse : elle n'a pas encore reçu la confirmation
+    prisma.fairTable.updateMany({
+      where: { appointment: { id, profile: "exposant", email: { not: email } } },
+      data: { badgeSentAt: null, badgeNumber: null },
+    }),
+    prisma.appointment.updateMany({ where: { id, profile: "exposant" }, data }),
+  ]);
+  return updated.count > 0;
 }
 
 export async function removeAppointment(id: string) {

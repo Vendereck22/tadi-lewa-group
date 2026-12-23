@@ -5,13 +5,19 @@ import { AdminPageHeader } from "@/components/admin/admin-page";
 import { ConfirmedExhibitors } from "@/components/admin/fairs/confirmed-exhibitors";
 import { EntranceCodeCard } from "@/components/admin/fairs/entrance-code-card";
 import { FairList } from "@/components/admin/fairs/fair-list";
-import { FilterTabs } from "@/components/admin/filter-tabs";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { endEntranceCode, generateEntranceCode, giveTable, sendConfirmation } from "@/lib/actions/admin-fairs";
+import {
+  endEntranceCode,
+  freeTable,
+  generateEntranceCode,
+  giveTable,
+  sendConfirmation,
+} from "@/lib/actions/admin-fairs";
+import { saveExhibitor } from "@/lib/actions/admin-inbox";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getEntranceCode } from "@/lib/admin/entrance-code-data";
-import { fairsPath } from "@/lib/admin/fairs";
+import { fairsPath, newFairHref } from "@/lib/admin/fairs";
 import { getFairPlan, getFairs, getWaitingExhibitors } from "@/lib/admin/fairs-data";
 import { getAdminNavItem } from "@/lib/admin/navigation";
 import { isMailConfigured } from "@/lib/mail";
@@ -25,18 +31,19 @@ export const maxDuration = 60;
 
 export default async function FairsPage({ searchParams }: PageProps<"/admin/foires">) {
   await requireAdmin();
-  const [fairs, entranceCode, { foire, exposant }] = await Promise.all([getFairs(), getEntranceCode(), searchParams]);
+  const [fairs, entranceCode, { exposant }] = await Promise.all([getFairs(), getEntranceCode(), searchParams]);
 
-  // Les tables se donnent pour la foire en cours ou la prochaine ; s'il y en a plusieurs, on choisit.
-  const openFairs = fairs.filter(({ state }) => state !== "Terminée").reverse();
-  const chosen = openFairs.find(({ id }) => id === foire) ?? openFairs[0];
-  const plan = chosen ? await getFairPlan(chosen.id) : null;
-  const waiting = plan ? plan.waiting : await getWaitingExhibitors();
+  // Foires en cours ou à venir, de la plus proche à la plus lointaine
+  const openIds = fairs
+    .filter(({ state }) => state !== "Terminée")
+    .map(({ id }) => id)
+    .reverse();
+  const [plans, waiting] = await Promise.all([Promise.all(openIds.map(getFairPlan)), getWaitingExhibitors(openIds)]);
   const opensSite = publicSiteUrl() !== null;
 
   const create = (
     <Button asChild>
-      <Link href={`${fairsPath}/nouveau`}>
+      <Link href={newFairHref()}>
         <Plus /> Nouvelle foire
       </Link>
     </Button>
@@ -46,16 +53,6 @@ export default async function FairsPage({ searchParams }: PageProps<"/admin/foir
     <>
       <AdminPageHeader item={item} actions={fairs.length > 0 && create} />
       <div className="mt-8 flex flex-col gap-6">
-        {openFairs.length > 1 && (
-          <FilterTabs
-            label="Choisir la foire"
-            tabs={openFairs.map(({ id, name }) => ({
-              href: `${fairsPath}?foire=${id}`,
-              label: name,
-              active: id === chosen.id,
-            }))}
-          />
-        )}
         {fairs.length === 0 && waiting.length === 0 ? (
           <Empty className="rounded-2xl bg-card shadow-card dark:bg-secondary/60">
             <EmptyHeader>
@@ -69,15 +66,12 @@ export default async function FairsPage({ searchParams }: PageProps<"/admin/foir
           </Empty>
         ) : (
           <ConfirmedExhibitors
-            // Changer de foire repart d'une liste neuve
-            key={plan?.id}
-            fair={plan}
+            fairs={plans.filter((plan) => plan !== null)}
             waiting={waiting}
             placing={typeof exposant === "string" ? exposant : undefined}
             mailReady={isMailConfigured()}
             opensSite={opensSite}
-            onGive={giveTable}
-            onConfirm={sendConfirmation}
+            actions={{ give: giveTable, free: freeTable, confirm: sendConfirmation, edit: saveExhibitor }}
           />
         )}
         {fairs.length > 0 && (

@@ -3,8 +3,12 @@ import type { AppointmentStatus } from "@/generated/prisma/enums";
 
 export const fairsPath = "/admin/foires";
 export const fairHref = (id: string) => `${fairsPath}/${id}`;
-/** Ouvre directement le choix de la table de cet exposant */
-export const giveTableHref = (exhibitorId: string) => `${fairsPath}?exposant=${encodeURIComponent(exhibitorId)}`;
+const withExhibitor = (path: string, exhibitorId?: string) =>
+  exhibitorId ? `${path}?exposant=${encodeURIComponent(exhibitorId)}` : path;
+/** Ouvre directement la fiche de cet exposant, avec le choix de sa foire et de sa table */
+export const giveTableHref = (exhibitorId?: string) => withExhibitor(fairsPath, exhibitorId);
+/** Nouvelle foire ; une fois créée, retour à la fiche de l'exposant */
+export const newFairHref = (exhibitorId?: string) => withExhibitor(`${fairsPath}/nouveau`, exhibitorId);
 
 export const fairLimits = { name: 80, tables: 500 };
 

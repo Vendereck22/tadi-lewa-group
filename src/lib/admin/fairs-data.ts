@@ -47,10 +47,10 @@ export async function getFairs(): Promise<FairItem[]> {
 
 const exhibitorSelect = { id: true, name: true, company: true, email: true, phone: true } as const;
 
-/** Exposants confirmés, du premier inscrit au dernier ; avec une foire, seulement ceux qui n'y ont pas de table */
-export const getWaitingExhibitors = (fairId?: string) =>
+/** Exposants confirmés qui n'ont de table dans aucune de ces foires, du premier inscrit au dernier */
+export const getWaitingExhibitors = (fairIds: string[]) =>
   prisma.appointment.findMany({
-    where: { profile: "exposant", status: "CONFIRME", ...(fairId && { tables: { none: { fairId } } }) },
+    where: { profile: "exposant", status: "CONFIRME", tables: { none: { fairId: { in: fairIds } } } },
     select: exhibitorSelect,
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
@@ -72,7 +72,7 @@ export async function getFairPlan(id: string): Promise<FairPlan | null> {
         },
       },
     }),
-    getWaitingExhibitors(id),
+    getWaitingExhibitors([id]),
   ]);
   if (!fair) return null;
   return {
@@ -134,8 +134,11 @@ export async function removeFair(id: string) {
   return (await prisma.fair.deleteMany({ where: { id } })).count > 0;
 }
 
-/** Donne la table `number` à un exposant ; s'il en a déjà une dans cette foire, il en change. */
-export async function assignTable(fairId: string, appointmentId: string, number: number) {
+/**
+ * Donne la table `number` à un exposant ; s'il en a déjà une dans cette foire, il en change.
+ * `previousTableId` : sa table dans une autre foire, libérée en même temps.
+ */
+export async function assignTable(fairId: string, appointmentId: string, number: number, previousTableId?: string) {
   try {
     return await prisma.$transaction(async (tx) => {
       // Verrous : le nombre de tables et le statut de l'exposant ne changent pas pendant l'attribution
@@ -161,6 +164,9 @@ export async function assignTable(fairId: string, appointmentId: string, number:
         // Le badge garde son code : il indique la nouvelle table quand on le scanne
         update: { number },
       });
+      if (previousTableId) {
+        await tx.fairTable.deleteMany({ where: { id: previousTableId, appointmentId, fairId: { not: fairId } } });
+      }
       return true;
     });
   } catch (error) {

@@ -23,10 +23,10 @@ export async function deleteFair(id: string) {
   return runAdminAction(z.tuple([idSchema]), [id], removeFair, refresh);
 }
 
-export async function giveTable(fairId: string, appointmentId: string, number: number) {
+export async function giveTable(fairId: string, appointmentId: string, number: number, previousTableId?: string) {
   return runAdminAction(
-    z.tuple([idSchema, idSchema, z.int().positive()]),
-    [fairId, appointmentId, number],
+    z.tuple([idSchema, idSchema, z.int().positive(), idSchema.optional()]),
+    [fairId, appointmentId, number, previousTableId],
     assignTable,
     refresh,
   );

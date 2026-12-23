@@ -281,14 +281,13 @@ export function InboxList({
                             {table.number} ({table.fair})
                           </p>
                         ))}
-                        {tables.length === 0 &&
-                          (selected.status === "CONFIRME" ? (
-                            <Link href={giveTableHref(selected.id)} className="text-brand underline-offset-4 hover:underline">
-                              Donner une table
-                            </Link>
-                          ) : (
-                            "Aucune (à donner une fois confirmé)"
-                          ))}
+                        {selected.status === "CONFIRME" ? (
+                          <Link href={giveTableHref(selected.id)} className="text-brand underline-offset-4 hover:underline">
+                            {tables.length > 0 ? "Modifier" : "Donner une table"}
+                          </Link>
+                        ) : (
+                          tables.length === 0 && "Aucune (à donner une fois confirmé)"
+                        )}
                       </dd>
                     </>
                   )}
@@ -365,11 +364,12 @@ export function InboxList({
           values={{
             name: selected.name,
             company: selected.company ?? "",
+            email: selected.email,
             phone: selected.phone ?? "",
           }}
           onSave={(values) => onExhibitorChange(selected.id, values)}
-          onSaved={({ name, company, phone }) =>
-            setSelected((current) => current && { ...current, name, company: company || null, phone: phone || null })
+          onSaved={({ name, company, email, phone }) =>
+            setSelected((current) => current && { ...current, name, email, company: company || null, phone: phone || null })
           }
         />
       )}

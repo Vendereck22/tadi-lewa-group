@@ -114,9 +114,10 @@ prisma/                  schéma, migrations, import et création de compte
   `src/lib/admin/registrations.ts`.
 - Foires et tables : une table n'est donnée qu'à un exposant confirmé. La base refuse deux fois le même numéro dans une
   foire ; un exposant annulé ou changé de rubrique rend sa table.
-- Exposants confirmés (page Foires et tables) : la liste réunit les inscriptions au statut « Confirmé », pour la foire en
-  cours ou la prochaine. On y donne la table, puis on envoie l'email de confirmation, qui contient la table et le badge.
-  L'email ne part jamais tout seul. Si la table change ensuite, la liste demande de le renvoyer.
+- Exposants confirmés (page Foires et tables) : la liste réunit les inscriptions au statut « Confirmé ». Un clic ouvre la
+  fiche, où l'on corrige ses informations, choisit sa foire (en cours ou à venir) et sa table, puis envoie l'email de
+  confirmation avec le badge. L'email ne part jamais tout seul. Si la table ou l'adresse email change ensuite, la liste
+  demande de le renvoyer. Changer de foire libère l'ancienne table et crée un nouveau badge.
 - Badges : chaque table donnée a un code unique, imprimé en code QR. Il ouvre `/badge/<code>` quand l'adresse publique
   du site est connue (`AUTH_URL` ou Vercel), et contient sinon le code seul. Une table libérée annule son badge.
 - Code d'accès (page Foires et tables) : partagé par les agents d'entrée, qui scannent avec la caméra normale de leur

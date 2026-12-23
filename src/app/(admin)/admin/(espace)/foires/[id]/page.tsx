@@ -8,6 +8,7 @@ import { FairNotFound } from "@/components/admin/fairs/fair-not-found";
 import { FairTables } from "@/components/admin/fairs/fair-tables";
 import { Button } from "@/components/ui/button";
 import { deleteFair, freeTable, giveTable, sendConfirmation } from "@/lib/actions/admin-fairs";
+import { saveExhibitor } from "@/lib/actions/admin-inbox";
 import { requireAdmin } from "@/lib/admin/auth";
 import { badgesHref } from "@/lib/admin/badges";
 import { entranceHref } from "@/lib/admin/entrance";
@@ -55,12 +56,12 @@ export default async function FairPage({ params }: PageProps<"/admin/foires/[id]
       />
       <div className="mt-8 flex flex-col gap-6">
         <ConfirmedExhibitors
-          fair={fair}
+          fairs={[fair]}
           waiting={fair.waiting}
+          single
           mailReady={isMailConfigured()}
           opensSite={publicSiteUrl() !== null}
-          onGive={giveTable}
-          onConfirm={sendConfirmation}
+          actions={{ give: giveTable, free: freeTable, confirm: sendConfirmation, edit: saveExhibitor }}
         />
         <FairTables fair={fair} onGive={giveTable} onFree={freeTable} />
       </div>

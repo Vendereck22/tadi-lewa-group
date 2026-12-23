@@ -9,7 +9,7 @@ import { DateField } from "@/components/admin/form/date-field";
 import { FormFooter } from "@/components/admin/form/form-footer";
 import { TextField } from "@/components/admin/form/text-field";
 import { Card, CardContent } from "@/components/ui/card";
-import { fairFormSchema, fairHref, fairLimits, fairsPath, type FairFormValues } from "@/lib/admin/fairs";
+import { fairFormSchema, fairHref, fairLimits, fairsPath, giveTableHref, type FairFormValues } from "@/lib/admin/fairs";
 import { getAdminNavItem } from "@/lib/admin/navigation";
 import type { AdminActionResult } from "@/lib/admin/run-action";
 
@@ -18,17 +18,19 @@ const emptyValues: FairFormValues = { name: "", startsOn: "", endsOn: "", tableC
 type Props = {
   /** Absent : nouvelle foire */
   item?: FairFormValues & { id: string };
+  /** Exposant qui attend cette foire : retour à sa fiche une fois la foire créée */
+  placing?: string;
   onSave: (values: FairFormValues, id?: string) => Promise<AdminActionResult>;
 };
 
-export function FairForm({ item, onSave }: Props) {
+export function FairForm({ item, placing, onSave }: Props) {
   const router = useRouter();
   const { control, handleSubmit, formState } = useForm<FairFormValues>({
     resolver: zodResolver(fairFormSchema),
     defaultValues: item ?? emptyValues,
   });
   const startsOn = useWatch({ control, name: "startsOn" });
-  const backHref = item ? fairHref(item.id) : fairsPath;
+  const backHref = item ? fairHref(item.id) : giveTableHref(placing);
 
   async function onSubmit(values: FairFormValues) {
     const result = await onSave(values, item?.id);
@@ -53,7 +55,7 @@ export function FairForm({ item, onSave }: Props) {
           description: item?.name ?? "Son nom, ses dates et le nombre de tables à donner aux exposants.",
         }}
         eyebrow="Foires et tables"
-        back={{ href: backHref, label: item ? "Tables de la foire" : "Toutes les foires" }}
+        back={{ href: backHref, label: item ? "Tables de la foire" : "Foires et tables" }}
       />
 
       <Card className="max-w-3xl">

@@ -23,7 +23,7 @@ type Props = {
   onOpenChange: (open: boolean) => void;
   values: ExhibitorValues;
   onSave: (values: ExhibitorValues) => Promise<AdminActionResult>;
-  onSaved: (values: ExhibitorValues) => void;
+  onSaved?: (values: ExhibitorValues) => void;
 };
 
 function DetailsForm({ values, onSave, onSaved, onOpenChange }: Omit<Props, "open">) {
@@ -38,7 +38,7 @@ function DetailsForm({ values, onSave, onSaved, onOpenChange }: Omit<Props, "ope
       toast.error(result.error);
       return;
     }
-    onSaved(next);
+    onSaved?.(next);
     onOpenChange(false);
     toast.success("Fiche enregistrée", { description: next.name });
   }
@@ -47,6 +47,13 @@ function DetailsForm({ values, onSave, onSaved, onOpenChange }: Omit<Props, "ope
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
       <TextField control={control} name="name" label="Nom, post-nom et prénom" max={exhibitorLimits.name} />
       <TextField control={control} name="company" label="Nom de l'entreprise" max={exhibitorLimits.company} />
+      <TextField
+        control={control}
+        name="email"
+        label="Email"
+        type="email"
+        description="La confirmation et le badge partent à cette adresse."
+      />
       <TextField control={control} name="phone" label="Téléphone" type="tel" />
       <DialogFooter>
         <DialogClose asChild>
