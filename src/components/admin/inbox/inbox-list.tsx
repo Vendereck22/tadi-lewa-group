@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { fairsPath, tableStatuses } from "@/lib/admin/fairs";
+import { giveTableHref, tableStatuses } from "@/lib/admin/fairs";
 import type { InboxItem } from "@/lib/admin/inbox";
 import { audiences } from "@/lib/admin/newsletter";
 import { telHref } from "@/lib/data/site";
@@ -283,7 +283,7 @@ export function InboxList({
                         ))}
                         {tables.length === 0 &&
                           (selected.status === "CONFIRME" ? (
-                            <Link href={fairsPath} className="text-brand underline-offset-4 hover:underline">
+                            <Link href={giveTableHref(selected.id)} className="text-brand underline-offset-4 hover:underline">
                               Donner une table
                             </Link>
                           ) : (

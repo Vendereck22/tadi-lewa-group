@@ -6,6 +6,7 @@ import { useState } from "react";
 import { BadgeSheet } from "@/components/admin/fairs/badge-sheet";
 import { ExhibitorBadge } from "@/components/admin/fairs/exhibitor-badge";
 import { useBadgeSending } from "@/components/admin/fairs/use-badge-sending";
+import { MailNotReady } from "@/components/admin/mail-not-ready";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -75,9 +76,9 @@ export function BadgeList({ fair, badges, opensSite, mailReady, onSend }: Props)
     <>
       {!opensSite && (
         <p className={noticeClass}>
-          <strong>Le site n&apos;est pas encore en ligne.</strong> Pour le moment, le code QR contient seulement le code du
-          badge : un téléphone affiche ce code, sans ouvrir de page. Attendez la mise en ligne pour imprimer ou envoyer les
-          badges définitifs.
+          <strong>Cette copie du site n&apos;est pas en ligne.</strong> Ici, le code QR contient seulement le code du badge :
+          un téléphone affiche ce code, sans ouvrir de page. Imprimez et envoyez les badges depuis l&apos;administration en
+          ligne.
         </p>
       )}
 
@@ -190,12 +191,7 @@ export function BadgeList({ fair, badges, opensSite, mailReady, onSend }: Props)
             </DialogDescription>
           </DialogHeader>
 
-          {!sending && !mailReady && (
-            <p className="rounded-xl bg-secondary p-4 text-sm leading-relaxed">
-              <strong>L&apos;envoi n&apos;est pas encore configuré.</strong> Remplissez les lignes <code>SMTP_…</code> du
-              fichier <code>.env</code>, puis relancez le site.
-            </p>
-          )}
+          {!sending && !mailReady && <MailNotReady />}
           {!sending && alreadySent > 0 && (
             <p className="text-sm">
               {alreadySent > 1

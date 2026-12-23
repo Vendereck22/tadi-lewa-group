@@ -12,7 +12,7 @@ export function FilterTabs({ label, tabs }: Props) {
     <nav aria-label={label} className="-mx-1 overflow-x-auto px-1">
       <ul className="flex w-max gap-1 rounded-lg bg-muted p-1">
         {tabs.map((tab) => (
-          <li key={tab.label}>
+          <li key={tab.href}>
             <Link
               href={tab.href}
               aria-current={tab.active ? "page" : undefined}

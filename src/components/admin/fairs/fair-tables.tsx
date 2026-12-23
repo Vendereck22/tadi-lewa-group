@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { TablePicker } from "@/components/admin/fairs/table-picker";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import type { FairExhibitor, FairPlan } from "@/lib/admin/fairs";
+import { freeNumbers, type FairExhibitor, type FairPlan, type GivenTable } from "@/lib/admin/fairs";
 import { registrationSections } from "@/lib/admin/registrations";
 import type { AdminActionResult } from "@/lib/admin/run-action";
 import { cn, normalize } from "@/lib/utils";
@@ -17,16 +18,13 @@ type Props = {
   onFree: (tableId: string) => Promise<AdminActionResult>;
 };
 
-/** Ce que montre la fenêtre : une table libre, une table donnée, ou un exposant à placer */
+/** Ce que montre la fenêtre : une table libre, une table donnée, ou la nouvelle table d'un exposant */
 type Target =
   | { view: "free"; number: number }
-  | { view: "taken"; table: FairPlan["tables"][number] }
-  | { view: "place"; exhibitor: FairExhibitor; from?: number };
+  | { view: "taken"; table: GivenTable }
+  | { view: "place"; exhibitor: FairExhibitor; from: number };
 
 const exposantsPath = registrationSections.exposant.path;
-const cardClass = "rounded-2xl bg-card p-5 shadow-card sm:p-6 dark:bg-secondary/60";
-const choiceClass =
-  "rounded-lg bg-secondary text-secondary-foreground outline-none hover:bg-brand hover:text-white focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50";
 
 function ExhibitorPicker({
   exhibitors,
@@ -92,7 +90,7 @@ export function FairTables({ fair, onGive, onFree }: Props) {
 
   const takenByNumber = new Map(fair.tables.map((table) => [table.number, table]));
   const numbers = Array.from({ length: fair.tableCount }, (_, index) => index + 1);
-  const freeNumbers = numbers.filter((number) => !takenByNumber.has(number));
+  const free = freeNumbers(fair);
 
   function show(next: Target) {
     setTarget(next);
@@ -115,44 +113,8 @@ export function FairTables({ fair, onGive, onFree }: Props) {
     run(() => onGive(fair.id, exhibitor.id, number), `Table ${number} donnée`, exhibitor.name);
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className={cardClass}>
-        <h2 className="text-xl font-bold">
-          Exposants sans table <span className="text-muted-foreground tabular-nums">({fair.waiting.length})</span>
-        </h2>
-        {fair.waiting.length === 0 ? (
-          <p className="mt-2 text-muted-foreground">
-            Seuls les exposants au statut « Confirmé » apparaissent ici.{" "}
-            <Link href={exposantsPath} className="font-medium text-brand underline-offset-4 hover:underline">
-              Voir les exposants
-            </Link>
-          </p>
-        ) : (
-          <ul className="mt-3 max-h-96 overflow-y-auto">
-            {fair.waiting.map((exhibitor) => (
-              <li key={exhibitor.id} className="flex items-center justify-between gap-4 py-3 pr-1">
-                <div className="min-w-0">
-                  <p className="font-semibold break-words">{exhibitor.name}</p>
-                  <p className="text-sm break-words text-muted-foreground">
-                    {exhibitor.company ?? exhibitor.email}
-                  </p>
-                </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="shrink-0"
-                  disabled={freeNumbers.length === 0}
-                  onClick={() => show({ view: "place", exhibitor })}
-                >
-                  Donner une table
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className={cardClass}>
+    <>
+      <section className="rounded-2xl bg-card p-5 shadow-card sm:p-6 dark:bg-secondary/60">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 className="text-xl font-bold">Tables</h2>
           <p className="text-sm text-muted-foreground tabular-nums">
@@ -206,29 +168,9 @@ export function FairTables({ fair, onGive, onFree }: Props) {
             <>
               <DialogHeader>
                 <DialogTitle className="leading-snug break-words">{target.exhibitor.name}</DialogTitle>
-                <DialogDescription>
-                  {target.from ? `Table actuelle : ${target.from}. Choisissez la nouvelle.` : "Choisissez une table libre."}
-                </DialogDescription>
+                <DialogDescription>Table actuelle : {target.from}. Choisissez la nouvelle.</DialogDescription>
               </DialogHeader>
-              {freeNumbers.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Toutes les tables sont données.</p>
-              ) : (
-                <ul className="-m-1 grid max-h-72 grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-2 overflow-y-auto p-1">
-                  {freeNumbers.map((number) => (
-                    <li key={number}>
-                      <button
-                        type="button"
-                        disabled={pending}
-                        aria-label={`Table ${number}`}
-                        onClick={() => give(target.exhibitor, number)}
-                        className={cn(choiceClass, "h-11 w-full font-semibold tabular-nums")}
-                      >
-                        {number}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <TablePicker numbers={free} disabled={pending} onPick={(number) => give(target.exhibitor, number)} />
             </>
           )}
 
@@ -262,7 +204,7 @@ export function FairTables({ fair, onGive, onFree }: Props) {
                   Libérer la table
                 </Button>
                 <Button
-                  disabled={pending || freeNumbers.length === 0}
+                  disabled={pending || free.length === 0}
                   onClick={() => show({ view: "place", exhibitor: target.table.exhibitor, from: target.table.number })}
                 >
                   Changer de table
@@ -272,6 +214,6 @@ export function FairTables({ fair, onGive, onFree }: Props) {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

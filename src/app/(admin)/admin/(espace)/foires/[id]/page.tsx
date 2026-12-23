@@ -2,19 +2,24 @@ import { DoorOpen, IdCard, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPageHeader } from "@/components/admin/admin-page";
+import { ConfirmedExhibitors } from "@/components/admin/fairs/confirmed-exhibitors";
 import { DeleteFairButton } from "@/components/admin/fairs/delete-fair-button";
 import { FairNotFound } from "@/components/admin/fairs/fair-not-found";
 import { FairTables } from "@/components/admin/fairs/fair-tables";
 import { Button } from "@/components/ui/button";
-import { deleteFair, freeTable, giveTable } from "@/lib/actions/admin-fairs";
+import { deleteFair, freeTable, giveTable, sendConfirmation } from "@/lib/actions/admin-fairs";
 import { requireAdmin } from "@/lib/admin/auth";
 import { badgesHref } from "@/lib/admin/badges";
 import { entranceHref } from "@/lib/admin/entrance";
 import { fairHref, fairsPath } from "@/lib/admin/fairs";
 import { getFairPlan } from "@/lib/admin/fairs-data";
 import { getAdminNavItem } from "@/lib/admin/navigation";
+import { isMailConfigured } from "@/lib/mail";
+import { publicSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = { title: "Tables de la foire" };
+// Envoi de la confirmation par email (action serveur de cette page)
+export const maxDuration = 60;
 
 export default async function FairPage({ params }: PageProps<"/admin/foires/[id]">) {
   await requireAdmin();
@@ -48,7 +53,15 @@ export default async function FairPage({ params }: PageProps<"/admin/foires/[id]
           </>
         }
       />
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-6">
+        <ConfirmedExhibitors
+          fair={fair}
+          waiting={fair.waiting}
+          mailReady={isMailConfigured()}
+          opensSite={publicSiteUrl() !== null}
+          onGive={giveTable}
+          onConfirm={sendConfirmation}
+        />
         <FairTables fair={fair} onGive={giveTable} onFree={freeTable} />
       </div>
     </>

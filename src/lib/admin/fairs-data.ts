@@ -1,5 +1,5 @@
 import "server-only";
-import type { Fair } from "@/generated/prisma/client";
+import type { Fair, FairTable } from "@/generated/prisma/client";
 import { createBadgeCode } from "@/lib/admin/badge-code";
 import { fairLimits, readTableCount, type FairFormValues, type FairItem, type FairPlan } from "@/lib/admin/fairs";
 import { prisma } from "@/lib/db";
@@ -18,6 +18,14 @@ export const toDbDay = (day: string) => new Date(`${day}T00:00:00Z`);
 /** « 12–15 mars 2027 » */
 export const formatFairDates = ({ startsOn, endsOn }: Pick<Fair, "startsOn" | "endsOn">, locale: "fr" | "en" = "fr") =>
   dayFormats[locale].formatRange(startsOn, endsOn);
+
+const sentFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: "Africa/Kinshasa" });
+
+/** Dernier email envoyé avec le badge, et si la table a changé depuis */
+export const describeSending = ({ number, badgeSentAt, badgeNumber }: Pick<FairTable, "number" | "badgeSentAt" | "badgeNumber">) => ({
+  sentAt: badgeSentAt && sentFormat.format(badgeSentAt),
+  outdated: badgeSentAt !== null && badgeNumber !== number,
+});
 
 /** Aujourd'hui à Kinshasa, AAAA-MM-JJ */
 export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kinshasa" }).format(new Date());
@@ -39,27 +47,42 @@ export async function getFairs(): Promise<FairItem[]> {
 
 const exhibitorSelect = { id: true, name: true, company: true, email: true, phone: true } as const;
 
+/** Exposants confirmés, du premier inscrit au dernier ; avec une foire, seulement ceux qui n'y ont pas de table */
+export const getWaitingExhibitors = (fairId?: string) =>
+  prisma.appointment.findMany({
+    where: { profile: "exposant", status: "CONFIRME", ...(fairId && { tables: { none: { fairId } } }) },
+    select: exhibitorSelect,
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+  });
+
 export async function getFairPlan(id: string): Promise<FairPlan | null> {
   const [fair, waiting] = await Promise.all([
     prisma.fair.findUnique({
       where: { id },
       include: {
         tables: {
-          select: { id: true, number: true, appointment: { select: exhibitorSelect } },
+          select: {
+            id: true,
+            number: true,
+            badgeSentAt: true,
+            badgeNumber: true,
+            appointment: { select: exhibitorSelect },
+          },
           orderBy: { number: "asc" },
         },
       },
     }),
-    prisma.appointment.findMany({
-      where: { profile: "exposant", status: "CONFIRME", tables: { none: { fairId: id } } },
-      select: exhibitorSelect,
-      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-    }),
+    getWaitingExhibitors(id),
   ]);
   if (!fair) return null;
   return {
     ...describeFair(fair),
-    tables: fair.tables.map(({ appointment, ...table }) => ({ ...table, exhibitor: appointment })),
+    tables: fair.tables.map((table) => ({
+      id: table.id,
+      number: table.number,
+      exhibitor: table.appointment,
+      ...describeSending(table),
+    })),
     waiting,
   };
 }

@@ -2,14 +2,12 @@ import "server-only";
 import { drawBadgeQr } from "@/lib/admin/badge-code";
 import { readBadgeCode, type FairBadges } from "@/lib/admin/badges";
 import { getTodayArrival } from "@/lib/admin/entrance-data";
-import { describeFair } from "@/lib/admin/fairs-data";
+import { describeFair, describeSending } from "@/lib/admin/fairs-data";
 import { prisma } from "@/lib/db";
 import { publicSiteUrl } from "@/lib/site-url";
 
 // Données personnelles des exposants : les pages et les actions qui utilisent ces fonctions
 // appellent requireAdmin() avant, ou getBadgeAccess() pour les agents d'entrée.
-
-const sentFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: "Africa/Kinshasa" });
 
 export async function getFairBadges(fairId: string): Promise<FairBadges | null> {
   const fair = await prisma.fair.findUnique({
@@ -29,8 +27,7 @@ export async function getFairBadges(fairId: string): Promise<FairBadges | null> 
       company: table.appointment.company,
       code: table.code,
       qr: drawBadgeQr(table.code),
-      sentAt: table.badgeSentAt && sentFormat.format(table.badgeSentAt),
-      outdated: table.badgeSentAt !== null && table.badgeNumber !== table.number,
+      ...describeSending(table),
     })),
     opensSite: publicSiteUrl() !== null,
   };

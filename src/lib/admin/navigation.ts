@@ -54,7 +54,7 @@ export const adminNav: AdminNavGroup[] = [
       { href: "/admin/inscriptions/exposants", label: "Exposants", description: "Personnes inscrites comme exposants depuis la page Contact.", icon: Store },
       { href: "/admin/inscriptions/partenaires", label: "Partenaires inscrits", description: "Personnes inscrites comme partenaires depuis la page Contact.", icon: BriefcaseBusiness },
       { href: "/admin/inscriptions/autres", label: "Autres inscrits", description: "Personnes qui ont choisi « Autre » sur la page Contact.", icon: ClipboardList },
-      { href: "/admin/foires", label: "Foires et tables", description: "Dates des foires et tables données aux exposants.", icon: CalendarDays },
+      { href: "/admin/foires", label: "Foires et tables", description: "Tables et confirmation des exposants, dates des foires.", icon: CalendarDays },
     ],
   },
   {

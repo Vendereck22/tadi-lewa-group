@@ -8,6 +8,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { TextField } from "@/components/admin/form/text-field";
+import { MailNotReady } from "@/components/admin/mail-not-ready";
 import { MessagePreview } from "@/components/admin/newsletter/message-preview";
 import { SendingStatus } from "@/components/admin/newsletter/sending-status";
 import { useCampaignSending } from "@/components/admin/newsletter/use-campaign-sending";
@@ -213,11 +214,7 @@ export function MessageComposer({
             <>
               <div className="flex flex-1 flex-col gap-5 px-6 pb-6">
                 {!configured && (
-                  <p className="rounded-xl bg-secondary p-4 text-sm leading-relaxed">
-                    <strong>L&apos;envoi n&apos;est pas encore configuré.</strong> Vous pouvez préparer le message et voir
-                    l&apos;aperçu. Pour l&apos;envoyer, remplissez les lignes <code>SMTP_…</code> du fichier{" "}
-                    <code>.env</code>, puis relancez le site.
-                  </p>
+                  <MailNotReady>Vous pouvez préparer le message et voir l&apos;aperçu.</MailNotReady>
                 )}
                 <Tabs value={view} onValueChange={setView} className="gap-5">
                   <TabsList>

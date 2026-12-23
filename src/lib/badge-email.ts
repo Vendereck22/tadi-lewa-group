@@ -15,18 +15,20 @@ export type BadgeEmail = {
 
 const texts = {
   fr: {
-    subject: "Votre badge d'exposant : ",
+    subject: (number: number, fair: string) => `Inscription confirmée, table ${number} : ${fair}`,
     hello: "Bonjour",
-    intro: "Votre inscription est confirmée. Voici votre badge pour la foire :",
+    intro: (number: number) =>
+      `Votre inscription est confirmée et la table ${number} vous est réservée. Voici votre badge pour la foire :`,
     table: "Table",
     code: "Code",
     help: "Montrez ce code à l'entrée, sur votre téléphone ou imprimé. Il est personnel : ne le partagez pas.",
     qr: "Code QR de votre badge",
   },
   en: {
-    subject: "Your exhibitor badge: ",
+    subject: (number: number, fair: string) => `Registration confirmed, table ${number}: ${fair}`,
     hello: "Hello",
-    intro: "Your registration is confirmed. Here is your badge for the fair:",
+    intro: (number: number) =>
+      `Your registration is confirmed and table ${number} is reserved for you. Here is your badge for the fair:`,
     table: "Table",
     code: "Code",
     help: "Show this code at the entrance, on your phone or printed. It is personal: please do not share it.",
@@ -36,11 +38,12 @@ const texts = {
 
 export function renderBadgeEmail(badge: BadgeEmail, contact: EmailContact) {
   const t = texts[badge.locale];
-  const subject = t.subject + badge.fair;
+  const subject = t.subject(badge.number, badge.fair);
+  const intro = t.intro(badge.number);
   const line = (style: string, text: string) => `<div style="${emailFont}${style}">${escapeHtml(text)}</div>`;
 
   const content = `${emailParagraph(`${t.hello} ${escapeHtml(badge.name)},`)}
-${emailParagraph(t.intro)}
+${emailParagraph(intro)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:#eef4fd;">
 <tr><td align="center" style="padding:26px 20px;">
 ${line("font-size:18px;line-height:26px;font-weight:bold;color:#0a2a66;", badge.fair)}
@@ -56,7 +59,7 @@ ${emailParagraph(t.help)}`;
 
   const text = [
     `${t.hello} ${badge.name},`,
-    t.intro,
+    intro,
     [badge.fair, badge.dates, `${t.table} ${badge.number}`, badge.company, `${t.code} ${badge.code}`].filter(Boolean).join("\n"),
     t.help,
     "--",

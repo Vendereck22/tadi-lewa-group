@@ -49,6 +49,14 @@ export async function sendBadges(fairId: string, tableIds: string[]): Promise<Se
   }
 }
 
+/** Confirmation d'un seul exposant : la liste revient à jour avec la réponse. */
+export async function sendConfirmation(fairId: string, tableId: string) {
+  await requireAdmin();
+  const result = await sendBadges(fairId, [tableId]);
+  refresh();
+  return result;
+}
+
 export async function checkInBadge(fairId: string, text: string): Promise<CheckInResult> {
   const { name } = await requireAdmin();
   const result = await recordArrival(fairId, text, name);

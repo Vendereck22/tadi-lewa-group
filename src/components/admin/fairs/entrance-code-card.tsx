@@ -131,7 +131,8 @@ export function EntranceCodeCard({ current, opensSite, onGenerate, onStop }: Pro
 
       {!opensSite && (
         <p className="mt-4 text-sm text-muted-foreground">
-          Le site n&apos;est pas encore en ligne : la caméra d&apos;un téléphone ouvrira les badges après la mise en ligne.
+          Cette copie du site n&apos;est pas en ligne : la caméra d&apos;un téléphone n&apos;ouvre que les badges imprimés ou
+          envoyés depuis l&apos;administration en ligne.
         </p>
       )}
 

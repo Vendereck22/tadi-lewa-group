@@ -3,6 +3,8 @@ import type { AppointmentStatus } from "@/generated/prisma/enums";
 
 export const fairsPath = "/admin/foires";
 export const fairHref = (id: string) => `${fairsPath}/${id}`;
+/** Ouvre directement le choix de la table de cet exposant */
+export const giveTableHref = (exhibitorId: string) => `${fairsPath}?exposant=${encodeURIComponent(exhibitorId)}`;
 
 export const fairLimits = { name: 80, tables: 500 };
 
@@ -56,9 +58,28 @@ export type FairExhibitor = {
   phone: string | null;
 };
 
+export type GivenTable = {
+  id: string;
+  number: number;
+  exhibitor: FairExhibitor;
+  /** Jour du dernier email de confirmation */
+  sentAt: string | null;
+  /** La table a changé depuis cet email */
+  outdated: boolean;
+};
+
 export type FairPlan = Omit<FairItem, "takenCount"> & {
   /** Tables données, par numéro */
-  tables: { id: string; number: number; exhibitor: FairExhibitor }[];
+  tables: GivenTable[];
   /** Exposants confirmés qui n'ont pas encore de table dans cette foire */
   waiting: FairExhibitor[];
 };
+
+/** Numéros des tables libres */
+export function freeNumbers({ tableCount, tables }: Pick<FairPlan, "tableCount" | "tables">) {
+  const taken = new Set(tables.map(({ number }) => number));
+  return Array.from({ length: tableCount }, (_, index) => index + 1).filter((number) => !taken.has(number));
+}
+
+/** L'exposant a reçu la confirmation de sa table actuelle */
+export const isConfirmedByEmail = ({ sentAt, outdated }: GivenTable) => sentAt !== null && !outdated;
