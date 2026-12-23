@@ -27,7 +27,7 @@ export function Logo({ variant = "default", className }: Props) {
             width={642}
             height={192}
             preload
-            className="h-12 w-auto md:h-14 dark:hidden group-data-[overlay=true]/header:hidden"
+            className="h-12 w-auto object-contain md:h-14 dark:hidden group-data-[overlay=true]/header:hidden"
           />
           <Image
             src="/logo/logo-horizontal-white.png"
@@ -35,7 +35,7 @@ export function Logo({ variant = "default", className }: Props) {
             width={642}
             height={192}
             loading="eager"
-            className="hidden h-12 w-auto md:h-14 dark:block group-data-[overlay=true]/header:block"
+            className="hidden h-12 w-auto object-contain md:h-14 dark:block group-data-[overlay=true]/header:block"
           />
         </>
       )}

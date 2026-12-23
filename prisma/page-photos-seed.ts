@@ -6,6 +6,30 @@ export const pagePhotoTexts: Record<PagePhotoKey, { fr: string; en: string }> = 
     fr: "Lauréats et organisateurs réunis sur scène lors de la foire MADE IN CONGO",
     en: "Award winners and organisers together on stage at the MADE IN CONGO fair",
   },
+  hero2: {
+    fr: "Stand de sacs et d’accessoires en wax à la foire MADE IN CONGO",
+    en: "Stand of wax-print bags and accessories at the MADE IN CONGO fair",
+  },
+  hero3: {
+    fr: "Une intervenante prend la parole pendant un panel de la foire MADE IN CONGO",
+    en: "A speaker during a panel at the MADE IN CONGO fair",
+  },
+  hero4: {
+    fr: "Trois entrepreneurs échangent pendant la foire",
+    en: "Three entrepreneurs talking during the fair",
+  },
+  hero5: {
+    fr: "Le public de la foire entrepreneuriale MADE IN CONGO",
+    en: "The audience at the MADE IN CONGO entrepreneurship fair",
+  },
+  hero6: {
+    fr: "Stand en plein air avec des t-shirts « J’aime la RDC »",
+    en: "Outdoor stand with “I love DRC” T-shirts",
+  },
+  hero7: {
+    fr: "Le public suit un panel d’intervenants sur la scène de la foire",
+    en: "The audience follows a panel of speakers on the fair stage",
+  },
   vision: {
     fr: "Une salle comble suit les interventions de la foire entrepreneuriale",
     en: "A packed room follows the talks at the entrepreneurship fair",

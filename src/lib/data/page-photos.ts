@@ -11,6 +11,12 @@ export const CENTERED = "50% 50%";
 export const defaultPagePhotos = {
   // Accueil
   hero: "/Images/hero-section/hero-section-02.jpeg",
+  hero2: "/Images/entrepreneuriat/stands-exposants/stands-exposants-39.jpeg",
+  hero3: "/Images/evenements/conferences-panels/conferences-panels-20.jpeg",
+  hero4: "/Images/evenements/networking/networking-06.jpeg",
+  hero5: "/Images/hero-section/hero-section-03.jpeg",
+  hero6: "/Images/entrepreneuriat/stands-exposants/stands-exposants-16.jpeg",
+  hero7: "/Images/hero-section/hero-section-06.jpeg",
   vision: "/Images/hero-section/hero-section-05.jpeg",
   teamEvent: "/Images/evenements/networking/networking-11.jpeg",
   teamStand: "/Images/entrepreneuriat/stands-exposants/stands-exposants-41.jpeg",
@@ -46,7 +52,18 @@ export type PagePhotoKey = keyof typeof defaultPagePhotos;
 
 export const pagePhotoKeys = Object.keys(defaultPagePhotos) as PagePhotoKey[];
 
+/** Photos qui défilent en haut de l'accueil, dans l'ordre */
+export const heroPhotoKeys = ["hero", "hero2", "hero3", "hero4", "hero5", "hero6", "hero7"] as const satisfies PagePhotoKey[];
+
 /** Cadrage de départ, s'il n'est pas centré */
-const defaultPositions: Partial<Record<PagePhotoKey, string>> = { hero: "70% 50%" };
+const defaultPositions: Partial<Record<PagePhotoKey, string>> = {
+  hero: "70% 50%",
+  hero2: "60% 10%",
+  hero3: "62% 40%",
+  hero4: "45% 30%",
+  hero5: "60% 50%",
+  hero6: "65% 50%",
+  hero7: "70% 50%",
+};
 
 export const defaultPosition = (key: PagePhotoKey) => defaultPositions[key] ?? CENTERED;

@@ -6,6 +6,7 @@ import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 import { Logo } from "@/components/shared/logo";
+import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -13,7 +14,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { Link, usePathname } from "@/i18n/navigation";
-import { isActivePath, navLinks } from "@/lib/data/site";
+import { appointmentHref, appointmentId, isActivePath, navLinks } from "@/lib/data/site";
 import { cn } from "@/lib/utils";
 
 /** Défilement (px) à partir duquel l'en-tête quitte la couleur du hero */
@@ -46,10 +47,10 @@ export function SiteHeader() {
           : "bg-background/95 shadow-[0_6px_24px_rgb(10_42_102/0.06)] backdrop-blur supports-[backdrop-filter]:bg-background/85",
       )}
     >
-      <div className="container-site flex h-20 items-center justify-between gap-6">
-        <Logo />
+      <div className="container-site flex h-20 items-center justify-between gap-3 sm:gap-6">
+        <Logo className="min-w-0 shrink" />
 
-        <div className="flex items-center gap-2 lg:gap-4">
+        <div className="flex shrink-0 items-center gap-2 lg:gap-4">
           <NavigationMenu viewport={false} aria-label={t("main")} className="hidden flex-none lg:flex">
             <NavigationMenuList className="gap-1">
               {navLinks.map((link) => (
@@ -70,6 +71,12 @@ export function SiteHeader() {
             <LanguageSwitcher />
             <ModeToggle />
           </div>
+          <Button asChild variant="brand" className="h-10 px-3.5 font-semibold sm:px-5">
+            {/* Adresse déjà ouverte : Next ne fait pas défiler la page, on ramène donc au formulaire ici */}
+            <Link href={appointmentHref} onClick={() => document.getElementById(appointmentId)?.scrollIntoView()}>
+              {t("register")}
+            </Link>
+          </Button>
           <MobileNav pathname={pathname} />
         </div>
       </div>

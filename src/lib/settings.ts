@@ -26,8 +26,8 @@ export const readSocialLinks = () => readSetting<SocialLinks>("social", defaultS
 
 export const getSocialLinks = unstable_cache(readSocialLinks, ["social"], cacheOptions);
 
-/** Espace insécable avant « : » et « – » : le signe ne passe jamais seul à la ligne suivante. */
-const keepTogether = (text: string) => text.replace(/ (?=[:–])/g, "\u00a0");
+/** Espace insécable avant « : », « – », « am » et « pm » : ils ne passent jamais seuls à la ligne suivante. */
+const keepTogether = (text: string) => text.replace(/ (?=[:–]|[ap]m\b)/g, "\u00a0");
 
 export const getContact = unstable_cache(
   async (locale: string): Promise<Contact> => {

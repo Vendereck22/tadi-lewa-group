@@ -99,7 +99,7 @@ ne peut pas servir à envoyer de la publicité à quelqu'un.
 
 ```
 src/
-  app/(site)/[locale]/   pages publiques, préfixées par la langue (/en/…)
+  app/(site)/[locale]/   pages publiques, préfixées par la langue (/en/…) ; (pages)/ ajoute le menu et le pied de page
   app/(admin)/admin/     espace d'administration (français uniquement)
   app/api/               Auth.js
   components/            sections, mise en page, admin, composants ui

@@ -21,6 +21,7 @@
     "services": "Services",
     "news": "Actualités",
     "contact": "Contact",
+    "register": "S’inscrire",
     "main": "Navigation principale",
     "mobile": "Navigation mobile",
     "footer": "Navigation du pied de page",
@@ -75,7 +76,13 @@
       "Mise en relation"
     ],
     "primary": "Découvrir notre mission",
-    "secondary": "Nous contacter"
+    "secondary": "Nous contacter",
+    "slideshow": {
+      "label": "Photos en arrière-plan",
+      "pause": "Mettre les photos en pause",
+      "play": "Faire défiler les photos",
+      "show": "Afficher la photo {number}"
+    }
   },
   "values": {
     "label": "Nos valeurs",
@@ -462,7 +469,7 @@
     "doneTitle": "Vous êtes désabonné(e)",
     "doneText": "Nous ne vous enverrons plus de newsletter.",
     "invalidTitle": "Ce lien n’est pas valable",
-    "invalidText": "Ouvrez le lien placé en bas du dernier email reçu, ou écrivez-nous : nous retirerons votre adresse.",
+    "invalidText": "Ouvrez le lien placé en bas du dernier email reçu, ou écrivez-nous à <email></email> : nous retirerons votre adresse.",
     "unavailable": "Désabonnement impossible pour le moment. Réessayez dans quelques minutes.",
     "backHome": "Retour à l’accueil"
   },

@@ -13,6 +13,8 @@ export function ContactCards() {
   const t = useTranslations("contactInfo");
   const tp = useTranslations("contactPage");
   const contact = use(getContact(useLocale()));
+  // Une adresse trop longue pour la carte passe à la ligne après l'arobase
+  const domainStart = contact.email.indexOf("@") + 1;
 
   const items: Item[] = [
     {
@@ -41,8 +43,12 @@ export function ContactCards() {
       icon: Mail,
       title: t("email"),
       content: (
-        <InlineLink href={`mailto:${contact.email}`} className="break-all">
-          {contact.email}
+        <InlineLink href={`mailto:${contact.email}`}>
+          <span className="wrap-anywhere">
+            {contact.email.slice(0, domainStart)}
+            <wbr />
+            {contact.email.slice(domainStart)}
+          </span>
         </InlineLink>
       ),
     },
@@ -59,13 +65,15 @@ export function ContactCards() {
 
   return (
     <section aria-label={tp("cardsLabel")} className="container-site pt-12 md:pt-16">
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <li key={item.title}>
-            <Card className="h-full gap-0 rounded-3xl p-6 shadow-none md:p-7">
+            <Card className="h-full flex-row gap-5 rounded-3xl p-6 shadow-none sm:flex-col md:p-7">
               <IconCircle icon={item.icon} />
-              <h2 className="mt-5 text-lg font-bold">{item.title}</h2>
-              <div className="mt-2 text-[15px] text-muted-foreground">{item.content}</div>
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold">{item.title}</h2>
+                <div className="mt-2 text-[15px] text-muted-foreground">{item.content}</div>
+              </div>
             </Card>
           </li>
         ))}

@@ -21,6 +21,7 @@
     "services": "Services",
     "news": "News",
     "contact": "Contact",
+    "register": "Register",
     "main": "Main navigation",
     "mobile": "Mobile navigation",
     "footer": "Footer navigation",
@@ -71,7 +72,13 @@
     "description": "Advice, training, events and networking: we help Congolese entrepreneurs and businesses structure their projects and grow them.",
     "highlights": ["Advice & training", "MADE IN CONGO fair", "Business networking"],
     "primary": "Discover our mission",
-    "secondary": "Contact us"
+    "secondary": "Contact us",
+    "slideshow": {
+      "label": "Background photos",
+      "pause": "Pause the photos",
+      "play": "Play the photos",
+      "show": "Show photo {number}"
+    }
   },
   "values": {
     "label": "Our values",
@@ -442,7 +449,7 @@
     "doneTitle": "You are unsubscribed",
     "doneText": "We will not send you the newsletter any more.",
     "invalidTitle": "This link is not valid",
-    "invalidText": "Open the link at the bottom of the last email you received, or write to us and we will remove your address.",
+    "invalidText": "Open the link at the bottom of the last email you received, or write to us at <email></email> and we will remove your address.",
     "unavailable": "We could not unsubscribe you just now. Please try again in a few minutes.",
     "backHome": "Back to home"
   },

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { positionSchema } from "@/lib/admin/media";
 import { settingsPath } from "@/lib/admin/settings";
-import { pagePhotoKeys, type PagePhotoKey } from "@/lib/data/page-photos";
+import { heroPhotoKeys, pagePhotoKeys, type PagePhotoKey } from "@/lib/data/page-photos";
 
 type PagePhotoInfo = {
   label: string;
@@ -13,13 +13,19 @@ type PagePhotoInfo = {
 
 const HEADER = 16 / 10;
 const LARGE = 4 / 3;
+const HERO = {
+  ratio: 0.52,
+  note: "Sur téléphone, seule la partie claire est visible. Sur ordinateur, la photo occupe toute la largeur.",
+};
 
 export const pagePhotoInfo: Record<PagePhotoKey, PagePhotoInfo> = {
-  hero: {
-    label: "Grande photo du haut",
-    ratio: 0.52,
-    note: "Sur téléphone, seule la partie claire est visible. Sur ordinateur, la photo occupe toute la largeur.",
-  },
+  hero: { label: "Carrousel du haut, photo 1", ...HERO },
+  hero2: { label: "Carrousel du haut, photo 2", ...HERO },
+  hero3: { label: "Carrousel du haut, photo 3", ...HERO },
+  hero4: { label: "Carrousel du haut, photo 4", ...HERO },
+  hero5: { label: "Carrousel du haut, photo 5", ...HERO },
+  hero6: { label: "Carrousel du haut, photo 6", ...HERO },
+  hero7: { label: "Carrousel du haut, photo 7", ...HERO },
   vision: { label: "Notre vision", ratio: LARGE },
   teamEvent: { label: "Notre équipe, photo large", ratio: 725 / 321 },
   teamStand: { label: "Notre équipe, photo de gauche", ratio: 353 / 194 },
@@ -48,7 +54,7 @@ export const pagePhotoInfo: Record<PagePhotoKey, PagePhotoInfo> = {
 };
 
 export const pagePhotoGroups: { page: string; keys: PagePhotoKey[] }[] = [
-  { page: "Accueil", keys: ["hero", "vision", "teamEvent", "teamStand", "teamWelcome"] },
+  { page: "Accueil", keys: [...heroPhotoKeys, "vision", "teamEvent", "teamStand", "teamWelcome"] },
   {
     page: "À propos",
     keys: [

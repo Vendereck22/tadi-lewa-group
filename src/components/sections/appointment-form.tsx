@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { sendAppointment } from "@/lib/actions/contact";
+import { appointmentId } from "@/lib/data/site";
 import { toIsoDate } from "@/lib/dates";
 import {
   contactProfiles,
@@ -137,8 +138,8 @@ export function AppointmentForm() {
 
   return (
     <Card
-      id="rendez-vous"
-      className="scroll-mt-28 gap-0 rounded-3xl p-6 shadow-[0_14px_40px_rgba(10,42,102,0.08)] md:p-10"
+      id={appointmentId}
+      className="scroll-mt-28 gap-0 rounded-3xl p-6 shadow-none md:p-7"
     >
       <h2 className="text-2xl font-bold md:text-3xl">{tp("formTitle")}</h2>
       <p className="mt-2 text-muted-foreground">{tp("formIntro")}</p>
@@ -159,14 +160,14 @@ export function AppointmentForm() {
                   value={field.value ?? ""}
                   onValueChange={field.onChange}
                   aria-invalid={fieldState.invalid}
-                  className="flex flex-wrap gap-2.5"
+                  className="grid gap-3 sm:grid-cols-3"
                 >
                   {contactProfiles.map((value, index) => (
                     <FieldLabel
                       key={value}
                       htmlFor={`profil-${value}`}
                       className={cn(
-                        "h-11 cursor-pointer items-center gap-2.5 rounded-full border bg-background px-4 font-medium",
+                        "h-11 w-full cursor-pointer items-center gap-2.5 rounded-full border bg-background px-4 font-medium",
                         field.value === value && "border-primary bg-secondary",
                       )}
                     >
@@ -231,7 +232,7 @@ export function AppointmentForm() {
                           variant="outline"
                           className={cn(
                             inputClass,
-                            "w-full justify-between rounded-md border-input font-normal shadow-none hover:bg-background",
+                            "w-full justify-between rounded-md border-input font-normal shadow-none hover:bg-background has-[>svg]:px-4",
                             !field.value && "text-muted-foreground",
                           )}
                         >
@@ -316,7 +317,7 @@ export function AppointmentForm() {
           type="submit"
           size="xl"
           disabled={form.formState.isSubmitting}
-          className="mt-7 font-semibold"
+          className="mt-7 w-full font-semibold"
         >
           {form.formState.isSubmitting ? (
             <>

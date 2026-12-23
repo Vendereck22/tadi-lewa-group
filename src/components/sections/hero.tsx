@@ -1,26 +1,27 @@
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { use } from "react";
-import { PagePhoto } from "@/components/shared/page-photo";
+import { HeroSlideshow } from "@/components/sections/hero-slideshow";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { heroPhotoKeys } from "@/lib/data/page-photos";
 import { getPagePhotos } from "@/lib/page-photos";
 
 export function Hero() {
   const t = useTranslations("hero");
-  const { hero } = use(getPagePhotos(useLocale()));
+  const photos = use(getPagePhotos(useLocale()));
   const highlights = t.raw("highlights") as string[];
 
   return (
     <section className="relative isolate overflow-hidden bg-brand-deep text-white">
-      <PagePhoto photo={hero} preload sizes="100vw" className="-z-20" />
+      <HeroSlideshow photos={heroPhotoKeys.map((key) => photos[key])} />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep via-brand-deep/85 to-brand-deep/40 lg:via-brand-deep/75 lg:to-brand-deep/10"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep via-brand-deep/85 to-brand-deep/60 lg:via-brand-deep/75 lg:to-brand-deep/10"
       />
 
-      <div className="container-site flex min-h-[560px] flex-col justify-center pt-16 pb-28 md:min-h-[640px] md:pt-24 md:pb-36">
+      <div className="container-site flex min-h-[560px] flex-col justify-center pt-16 pb-34 md:min-h-[640px] md:pt-24 md:pb-36">
         <div className="max-w-2xl">
           <Badge className="gap-2 rounded-full border-white/20 bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-chart-3" />

@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { TopBar } from "@/components/layout/top-bar";
 import { RouteProgress } from "@/components/shared/route-progress";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -39,12 +36,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body id="top">
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-            <TooltipProvider>
-              <TopBar />
-              <SiteHeader />
-              {children}
-              <SiteFooter />
-            </TooltipProvider>
+            <TooltipProvider>{children}</TooltipProvider>
             <Toaster position="top-center" richColors />
             <RouteProgress />
           </ThemeProvider>

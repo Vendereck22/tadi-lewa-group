@@ -33,7 +33,8 @@ export default function ContactPage({ params }: PageProps<"/[locale]/contact">) 
         image={photos.contactHeader}
       />
       <ContactCards />
-      <section className="container-site grid items-start gap-6 py-12 md:py-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      {/* Même gouttière que les cartes au-dessus : chaque moitié couvre exactement deux cartes */}
+      <section className="container-site grid gap-6 py-12 md:py-16 lg:grid-cols-2">
         <AppointmentForm />
         <ContactAside />
       </section>

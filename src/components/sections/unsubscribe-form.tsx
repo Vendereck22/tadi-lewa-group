@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { unsubscribeNewsletter } from "@/lib/actions/newsletter";
 
 /** Un clic est demandé : un antivirus qui ouvre le lien de l'email ne désabonne personne. */
-export function UnsubscribeForm({ token }: { token: string }) {
+export function UnsubscribeForm({ token, contactEmail }: { token: string; contactEmail: string }) {
   const t = useTranslations("unsubscribePage");
   const [state, setState] = useState<"ask" | "done" | "invalid">(token ? "ask" : "invalid");
   const [pending, startTransition] = useTransition();
@@ -23,7 +23,12 @@ export function UnsubscribeForm({ token }: { token: string }) {
   }
 
   const title = { ask: t("title"), done: t("doneTitle"), invalid: t("invalidTitle") }[state];
-  const text = { ask: t("text"), done: t("doneText"), invalid: t("invalidText") }[state];
+  const mailLink = () => (
+    <a href={`mailto:${contactEmail}`} className="font-semibold text-primary underline underline-offset-4">
+      {contactEmail}
+    </a>
+  );
+  const text = { ask: t("text"), done: t("doneText"), invalid: t.rich("invalidText", { email: mailLink }) }[state];
 
   return (
     <div className="max-w-xl text-center" aria-live="polite">

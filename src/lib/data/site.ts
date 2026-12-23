@@ -18,8 +18,9 @@ export const navLinks = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-// Les boutons « Prendre rendez-vous » mènent directement au formulaire de la page Contact
-export const appointmentHref = "/contact#rendez-vous";
+// Les boutons « Prendre rendez-vous » et « S'inscrire » mènent directement au formulaire de la page Contact
+export const appointmentId = "rendez-vous";
+export const appointmentHref = `/contact#${appointmentId}`;
 
 // Tuiles « Explorer » de l'accueil et menu de la navbar (libellés : « explore.items.<key> »).
 // Les ?categorie= sont lus par les filtres de la page Actualités.
