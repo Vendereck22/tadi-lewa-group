@@ -5,6 +5,26 @@ import createNextIntlPlugin from "next-intl/plugin";
 // Traductions FR/EN : lit la configuration de src/i18n/request.ts
 const withNextIntl = createNextIntlPlugin();
 
+// Vercel ne reçoit pas le fichier .env : les variables se saisissent dans Settings > Environment Variables.
+// Un oubli arrête la construction avec un message clair, et la version précédente reste en ligne. Sinon, le site
+// serait publié avec une connexion admin ou des photos qui ne marchent pas.
+if (process.env.VERCEL) {
+  const required = [
+    "DATABASE_URL",
+    "AUTH_SECRET",
+    "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME",
+    "NEXT_PUBLIC_CLOUDINARY_API_KEY",
+    "CLOUDINARY_API_SECRET",
+  ];
+  const missing = required.filter((name) => !process.env[name]?.trim());
+  if (missing.length > 0) {
+    throw new Error(`Variables à ajouter dans Vercel (Settings > Environment Variables) : ${missing.join(", ")}`);
+  }
+  if (!URL.canParse(process.env.DATABASE_URL ?? "")) {
+    throw new Error("DATABASE_URL est mal copiée dans Vercel : collez l'adresse sans guillemets.");
+  }
+}
+
 // En-têtes de sécurité envoyés avec chaque page
 const securityHeaders = [
   // Interdit d'afficher le site dans une iframe d'un autre site (clickjacking, ex. sur /admin/login)

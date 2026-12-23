@@ -6,7 +6,7 @@ import { PrismaClient } from "@/generated/prisma/client";
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
-    throw new Error("DATABASE_URL manquant : ajoutez l'adresse « pooled » de Neon dans .env");
+    throw new Error("DATABASE_URL manquant : ajoutez l'adresse « pooled » de Neon dans .env, ou dans les variables de Vercel");
   }
   return new PrismaClient({ adapter: new PrismaNeon({ connectionString }) });
 }

@@ -132,5 +132,16 @@ enregistré sur Cloudinary dans `tadi-lewa/logos`.
 
 ## Déploiement
 
-Prévu pour Vercel. Renseigner les variables d'environnement, puis lancer `npm run db:deploy`
-et `npm run db:seed` à chaque nouvelle migration. Hors Vercel, définir aussi `AUTH_URL`.
+Prévu pour Vercel, avec Node 22 (`engines` dans `package.json`), la version utilisée en développement.
+
+1. Dans Vercel, Settings > Environment Variables : ajouter les variables de `.env` pour Production et Preview. Le bouton
+   d'import accepte le fichier `.env` entier. À la main, coller les valeurs sans guillemets.
+   - Obligatoires, sinon la construction s'arrête (voir `next.config.ts`) : `DATABASE_URL`, `AUTH_SECRET` et les trois
+     variables Cloudinary.
+   - `SMTP_*` et `MAIL_FROM` : sans elles, le site marche mais n'envoie aucun email.
+   - `DIRECT_URL` sert seulement aux commandes Prisma, lancées depuis un ordinateur.
+2. Une variable ajoutée ne compte qu'au déploiement suivant : relancer avec Deployments > Redeploy.
+3. Après une nouvelle migration, lancer `npm run db:deploy` avant de publier le code qui l'utilise. `npm run db:seed`
+   ne sert que pour une base neuve : il remplit ce qui manque, sans modifier l'existant.
+
+L'adresse publique vient de Vercel. Avec un autre hébergeur, définir aussi `AUTH_URL`.
