@@ -46,7 +46,7 @@ export type ComposerProps = {
   recipients: ReadonlySet<string>;
   /** Tous les emails sont partis */
   onSent: () => void;
-  /** Les réglages SMTP sont remplis */
+  /** La clé Resend est remplie */
   configured: boolean;
   /** Adresse du compte connecté, pour l'essai */
   adminEmail: string;

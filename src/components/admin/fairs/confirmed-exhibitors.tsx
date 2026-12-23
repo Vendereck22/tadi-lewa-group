@@ -26,7 +26,7 @@ type Props = {
   placing?: string;
   /** Liste d'une seule foire : son nom n'est pas répété à chaque ligne */
   single?: boolean;
-  /** Les réglages SMTP sont remplis */
+  /** La clé Resend est remplie */
   mailReady: boolean;
   /** Le code QR de l'email ouvre la page du badge */
   opensSite: boolean;

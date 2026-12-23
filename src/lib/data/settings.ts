@@ -31,7 +31,7 @@ export type SocialLinks = Record<SocialNetwork, string | null>;
 
 // Valeurs de départ. Ensuite, elles se changent dans l'admin.
 export const defaultContact: ContactSettings = {
-  email: "tadilewagabriel@gmail.com",
+  email: "contact@tadilewagroup.com",
   phones: ["+243 89 026 7003", "+243 968 602 293"],
   // À confirmer : le numéro principal est-il joignable sur WhatsApp ?
   whatsapp: "+243 89 026 7003",

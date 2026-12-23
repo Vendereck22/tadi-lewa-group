@@ -23,7 +23,7 @@ import { plural } from "@/lib/admin/activity";
 import type { BadgeItem, FairBadges, SendBadgesResult } from "@/lib/admin/badges";
 
 type Props = FairBadges & {
-  /** Les réglages SMTP sont remplis */
+  /** La clé Resend est remplie */
   mailReady: boolean;
   onSend: (fairId: string, tableIds: string[]) => Promise<SendBadgesResult>;
 };

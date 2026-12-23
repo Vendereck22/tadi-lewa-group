@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { after } from "next/server";
 import { registrationSections } from "@/lib/admin/registrations";
 import { renderContactAlert, renderContactConfirmation, type ContactRequest } from "@/lib/contact-email";
-import { describeMailError, isMailConfigured, MailError, openMailer, type OutgoingMail } from "@/lib/mail";
+import { describeMailError, isMailConfigured, sendMail, type OutgoingMail } from "@/lib/mail";
 import { rateLimit } from "@/lib/rate-limit";
 import { getContact } from "@/lib/settings";
 import { publicSiteUrl } from "@/lib/site-url";
@@ -28,15 +28,14 @@ export function notifyContactRequest(request: SavedRequest) {
     try {
       await sendEmails(request);
     } catch (error) {
-      // MailError : déjà détaillée dans les journaux par openMailer
-      if (!(error instanceof MailError)) console.error("[contact] emails non envoyés :", describeMailError(error));
+      console.error("[contact] emails non envoyés :", describeMailError(error));
     }
   });
 }
 
 async function sendEmails(saved: SavedRequest) {
   if (!isMailConfigured()) {
-    console.warn("[contact] SMTP non configuré : ni alerte ni confirmation envoyées");
+    console.warn("[contact] RESEND_API_KEY manquante : ni alerte ni confirmation envoyées");
     return;
   }
 
@@ -80,15 +79,10 @@ async function sendEmails(saved: SavedRequest) {
     });
   }
 
-  const mailer = await openMailer();
-  try {
-    const results = await Promise.allSettled(emails.map(({ mail }) => mailer.send(mail)));
-    results.forEach((result, index) => {
-      if (result.status === "rejected") {
-        console.error(`[contact] ${emails[index].label} non envoyée :`, describeMailError(result.reason));
-      }
-    });
-  } finally {
-    mailer.close();
-  }
+  const results = await Promise.allSettled(emails.map(({ mail }) => sendMail(mail)));
+  results.forEach((result, index) => {
+    if (result.status === "rejected") {
+      console.error(`[contact] ${emails[index].label} non envoyée :`, describeMailError(result.reason));
+    }
+  });
 }

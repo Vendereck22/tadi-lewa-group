@@ -4,6 +4,9 @@ import { hash, verify } from "@node-rs/argon2";
 // argon2id, réglages par défaut de la bibliothèque (conformes OWASP) ;
 // prisma/create-admin.ts utilise les mêmes.
 
+/** Mot de passe ou code PIN, jamais enregistré en clair */
+export const hashPassword = (password: string) => hash(password);
+
 export function verifyPassword(passwordHash: string, password: string) {
   return verify(passwordHash, password).catch(() => false);
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RouteProgress } from "@/components/shared/route-progress";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,6 +19,7 @@ export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="top-center" richColors />
+          <RouteProgress />
         </ThemeProvider>
       </body>
     </html>

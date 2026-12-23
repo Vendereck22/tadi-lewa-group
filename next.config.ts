@@ -15,6 +15,8 @@ if (process.env.VERCEL) {
     "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME",
     "NEXT_PUBLIC_CLOUDINARY_API_KEY",
     "CLOUDINARY_API_SECRET",
+    // Sans elle, le code PIN ne part pas : personne ne pourrait entrer dans l'administration
+    "RESEND_API_KEY",
   ];
   const missing = required.filter((name) => !process.env[name]?.trim());
   if (missing.length > 0) {

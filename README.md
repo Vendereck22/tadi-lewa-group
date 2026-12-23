@@ -10,7 +10,7 @@ Site vitrine bilingue (français / anglais) de TADI LEWA GROUP SARLU et son espa
 - **Prisma 7** sur **PostgreSQL** (Neon)
 - **Auth.js 5** pour l'espace d'administration
 - **Cloudinary** pour les images envoyées depuis l'administration
-- **Nodemailer** (SMTP) pour la newsletter, les badges des exposants et les emails du formulaire de contact
+- **Resend** pour les emails : code PIN de l'administration, newsletter, badges et formulaire de contact
 
 ## Démarrage
 
@@ -40,27 +40,33 @@ change de réseau, relancer `npm run dev`.
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Compte Cloudinary |
 | `NEXT_PUBLIC_CLOUDINARY_API_KEY` | Clé publique Cloudinary |
 | `CLOUDINARY_API_SECRET` | Clé secrète Cloudinary (serveur uniquement) |
-| `SMTP_HOST`, `SMTP_PORT` | Serveur d'envoi des emails (port 587, ou 465) |
-| `SMTP_USER`, `SMTP_PASSWORD` | Identifiants de la messagerie d'envoi |
-| `MAIL_FROM` | Adresse d'expédition, si elle diffère de `SMTP_USER` |
+| `RESEND_API_KEY` | Clé Resend, pour l'envoi des emails |
+| `MAIL_FROM` | Adresse d'expédition, si ce n'est pas `contact@tadilewagroup.com` |
+
+## Envoi des emails
+
+Tous les emails partent par [Resend](https://resend.com) (`src/lib/mail.ts`), depuis `contact@tadilewagroup.com` : code PIN
+de l'administration, messages groupés, badges, formulaire de contact. Les réponses arrivent dans la boîte Infomaniak.
+
+1. Dans Resend, Domains : ajouter `tadilewagroup.com`, puis copier chez Infomaniak (Manager, zone DNS du domaine) les
+   enregistrements affichés. Ils s'ajoutent à ceux d'Infomaniak, qui ne changent pas : la boîte `contact@` continue de
+   recevoir ses emails. Sans eux, Resend refuse l'envoi, et le domaine demande de rejeter les messages (DMARC).
+2. Dans Resend, API Keys : créer une clé « Sending access », puis la mettre dans `RESEND_API_KEY`.
+
+L'offre gratuite envoie 100 emails par jour et 3 000 par mois, codes PIN compris. À la limite, un message groupé
+s'arrête et peut être repris le lendemain. Une adresse qui n'existe pas se voit dans Resend (Emails, « Bounced »), pas dans
+l'administration.
 
 ## Messages groupés
 
 Dans l'administration, on coche des abonnés (Newsletter) ou des exposants (Inscriptions, Exposants), puis on écrit un
-message. Il part par SMTP, un email par personne. Les deux publics partagent le même code (`src/lib/admin/newsletter.ts`,
+message. Il part par Resend, un email par personne. Les deux publics partagent le même code (`src/lib/admin/newsletter.ts`,
 `audiences`), mais chacun a son historique.
 
 - L'envoi se fait par petits groupes. Il peut être arrêté puis repris, sans écrire deux fois à la même personne.
 - Exposants : l'envoi part en un clic, avec 5 secondes pour annuler. Une inscription annulée n'est pas cochable, et une
   adresse inscrite plusieurs fois ne reçoit qu'un email. Pas de lien « Se désabonner » : ces messages concernent leur
   inscription.
-
-Messagerie d'envoi :
-
-- **Gmail** : `smtp.gmail.com`, port 465, l'adresse Gmail et un « mot de passe d'application » (16 lettres, sans
-  les espaces ; la validation en deux étapes doit être active). Environ 500 emails par jour.
-- **Brevo** ou l'adresse professionnelle de l'hébergeur : reprendre les réglages SMTP fournis, et mettre dans
-  `MAIL_FROM` une adresse validée chez eux. Préférable au-delà de quelques centaines de personnes.
 
 Newsletter : le lien « Se désabonner » demande l'adresse publique du site : `AUTH_URL`, ou celle donnée par Vercel. Depuis un
 ordinateur de développement, l'email propose à la place de répondre « désabonnement » ; il faut alors désinscrire
@@ -70,7 +76,7 @@ la personne à la main dans l'administration.
 
 Chaque envoi (page Contact et accueil) est d'abord enregistré, puis deux emails partent : une alerte à l'adresse
 email des paramètres, et une confirmation au visiteur, dans sa langue (`src/lib/contact-notifications.ts`). Répondre à
-l'alerte écrit directement au visiteur. Sans SMTP, rien ne part et la demande reste visible dans l'administration.
+l'alerte écrit directement au visiteur. Sans clé Resend, rien ne part et la demande reste visible dans l'administration.
 
 La confirmation ne reprend jamais le texte libre du visiteur et se limite à 3 par adresse et par heure : le formulaire
 ne peut pas servir à envoyer de la publicité à quelqu'un.
@@ -87,6 +93,7 @@ ne peut pas servir à envoyer de la publicité à quelqu'un.
 | `npm run db:seed` | Ajoute le contenu de départ manquant ; un contenu déjà en base n'est jamais modifié |
 | `npm run db:studio` | Prisma Studio |
 | `npm run admin:create` | Crée un compte admin ou change son mot de passe |
+| `npm run admin:pin` | Affiche un code PIN de secours, si l'email de connexion n'arrive pas |
 
 ## Organisation
 
@@ -98,7 +105,8 @@ src/
   components/            sections, mise en page, admin, composants ui
   lib/data/              liens, services et valeurs de départ (coordonnées, photos des pages)
   lib/actions/           actions serveur des formulaires
-  lib/admin/             session admin (requireAdmin), mots de passe
+  lib/admin/             session admin (requireAdmin), mots de passe, code PIN
+  instrumentation-client.ts  barre de chargement en haut de page (lib/route-progress.ts)
   proxy.ts               langue du site et protection de /admin
 messages/                traductions FR / EN
 prisma/                  schéma, migrations, import et création de compte
@@ -107,6 +115,9 @@ prisma/                  schéma, migrations, import et création de compte
 ## Administration
 
 - Pas d'inscription publique : les comptes se créent avec `npm run admin:create`.
+- Connexion en deux étapes : mot de passe, puis code PIN à 6 chiffres envoyé à l'adresse du compte
+  (`src/lib/admin/login.ts`). La session ne s'ouvre qu'avec les deux. Un code est valable 10 minutes et ne sert qu'une
+  fois ; 5 codes faux bloquent le compte 15 minutes, compté en base. Chaque compte doit donc avoir une vraie adresse.
 - Toute action serveur de l'administration doit commencer par `await requireAdmin()`
   (`src/lib/admin/auth.ts`) : le proxy ne fait qu'un contrôle rapide du cookie.
 - Rôles : `ADMIN` (tout, y compris les comptes) et `EDITEUR` (contenus et boîte de réception).
@@ -140,12 +151,15 @@ Prévu pour Vercel, avec Node 22 (`engines` dans `package.json`), la version uti
 
 1. Dans Vercel, Settings > Environment Variables : ajouter les variables de `.env` pour Production et Preview. Le bouton
    d'import accepte le fichier `.env` entier. À la main, coller les valeurs sans guillemets.
-   - Obligatoires, sinon la construction s'arrête (voir `next.config.ts`) : `DATABASE_URL`, `AUTH_SECRET` et les trois
-     variables Cloudinary.
-   - `SMTP_*` et `MAIL_FROM` : sans elles, le site marche mais n'envoie aucun email.
+   - Obligatoires, sinon la construction s'arrête (voir `next.config.ts`) : `DATABASE_URL`, `AUTH_SECRET`,
+     `RESEND_API_KEY` et les trois variables Cloudinary.
    - `DIRECT_URL` sert seulement aux commandes Prisma, lancées depuis un ordinateur.
 2. Une variable ajoutée ne compte qu'au déploiement suivant : relancer avec Deployments > Redeploy.
 3. Après une nouvelle migration, lancer `npm run db:deploy` avant de publier le code qui l'utilise. `npm run db:seed`
    ne sert que pour une base neuve : il remplit ce qui manque, sans modifier l'existant.
+
+Nom de domaine : dans Vercel, Settings > Domains, ajouter `tadilewagroup.com` et `www.tadilewagroup.com`, puis créer chez
+Infomaniak les enregistrements affichés (A pour le domaine, CNAME pour `www`). Garder les serveurs DNS d'Infomaniak : ils
+portent aussi la messagerie. Redéployer ensuite, pour que les liens des emails et des badges utilisent le domaine.
 
 L'adresse publique vient de Vercel. Avec un autre hébergeur, définir aussi `AUTH_URL`.

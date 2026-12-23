@@ -18,14 +18,22 @@ enum AdminRole {
 }
 
 model AdminUser {
-  id           String    @id @default(cuid())
-  email        String    @unique
-  name         String
-  passwordHash String
-  role         AdminRole @default(EDITEUR)
-  lastLoginAt  DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String
+  passwordHash   String
+  /// Dernier code PIN envoyé par email, jusqu'à son utilisation. Demandé après le mot de passe.
+  pinHash        String?
+  pinExpiresAt   DateTime?
+  /// Avant cette date, aucun autre code n'est envoyé
+  pinResendAt    DateTime?
+  /// Codes faux d'affilée, puis fin du blocage
+  pinAttempts    Int       @default(0)
+  pinLockedUntil DateTime?
+  role           AdminRole @default(EDITEUR)
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 }
 
 // Médias

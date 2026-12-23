@@ -11,8 +11,10 @@ export const authConfig = {
       if (user?.id && user.role) {
         token.id = user.id;
         token.role = user.role;
+        token.pin = true;
       }
-      return token;
+      // Session ouverte avant l'arrivée du code PIN : refusée, il faut se reconnecter
+      return token.pin ? token : null;
     },
     session({ session, token }) {
       session.user.id = token.id;

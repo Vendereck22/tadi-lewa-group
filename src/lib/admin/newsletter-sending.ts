@@ -4,15 +4,7 @@ import { reachableExhibitor } from "@/lib/admin/inbox-data";
 import type { BatchResult, NewsletterMessageValues } from "@/lib/admin/newsletter";
 import { getProgress } from "@/lib/admin/newsletter-data";
 import { prisma } from "@/lib/db";
-import {
-  describeMailError,
-  MAIL_CONNECTIONS,
-  MailError,
-  openMailer,
-  readFailure,
-  type Mailer,
-  type OutgoingMail,
-} from "@/lib/mail";
+import { describeMailError, MAIL_CONNECTIONS, readFailure, sendMail, type OutgoingMail } from "@/lib/mail";
 import { renderNewsletter, type NewsletterFooter } from "@/lib/newsletter-email";
 import { getContact } from "@/lib/settings";
 import { publicSiteUrl } from "@/lib/site-url";
@@ -69,19 +61,14 @@ export async function getNewsletterFooter(audience: CampaignAudience): Promise<N
 
 /** Envoi d'essai, à l'admin connecté seulement */
 export async function sendTest(audience: CampaignAudience, message: NewsletterMessageValues, to: string) {
-  let mailer: Mailer | undefined;
   try {
-    mailer = await openMailer();
     const prepare = await prepareMessage(audience, message);
     // Lien de désabonnement sans effet : ce jeton n'appartient à aucun abonné
-    await mailer.send(prepare({ email: to, locale: "fr", token: "00000000-0000-4000-8000-000000000000" }));
+    await sendMail(prepare({ email: to, locale: "fr", token: "00000000-0000-4000-8000-000000000000" }));
     return true;
   } catch (error) {
-    if (error instanceof MailError) return { error: error.message };
     console.error("[newsletter] essai non envoyé :", describeMailError(error));
     return { error: readFailure(error).reason };
-  } finally {
-    mailer?.close();
   }
 }
 
@@ -132,14 +119,6 @@ export async function sendNextBatch(campaignId: string): Promise<BatchResult | n
     data: { status: "ECHEC", error: "Envoi interrompu : le message est peut-être arrivé." },
   });
 
-  let mailer: Mailer;
-  try {
-    mailer = await openMailer();
-  } catch (error) {
-    if (!(error instanceof MailError)) throw error;
-    return { ok: true, progress: await getProgress(campaignId), error: error.message };
-  }
-
   const startedAt = Date.now();
   let stopped: string | undefined;
   let refusals = 0;
@@ -160,11 +139,11 @@ export async function sendNextBatch(campaignId: string): Promise<BatchResult | n
         return;
       }
       try {
-        await mailer.send(prepare(recipient));
+        await sendMail(prepare(recipient));
       } catch (error) {
         const { kind, reason } = readFailure(error);
         console.error("[newsletter] email non envoyé :", describeMailError(error));
-        if (kind === "limite") {
+        if (kind === "arret") {
           stopped = `${reason} Reprenez l'envoi plus tard : il continuera où il s'est arrêté.`;
           await save({ status: "EN_ATTENTE" });
           return;
@@ -194,7 +173,6 @@ export async function sendNextBatch(campaignId: string): Promise<BatchResult | n
     const crash = workers.find((result) => result.status === "rejected");
     if (crash) throw crash.reason;
   } finally {
-    mailer.close();
     // Réservés mais pas encore envoyés
     if (queue.length > 0) {
       await prisma.newsletterDelivery.updateMany({

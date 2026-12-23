@@ -1,19 +1,22 @@
 import "server-only";
-import { createTransport } from "nodemailer";
+import { randomUUID } from "node:crypto";
 
-// Envoi des emails par SMTP : Gmail, Brevo ou l'adresse professionnelle de l'hébergeur (voir README).
+// Envoi des emails par Resend, avec l'adresse du domaine (voir README).
+// https://resend.com/docs/api-reference/emails/send-email
 
+const API_URL = "https://api.resend.com/emails";
 const SENDER_NAME = "TADI LEWA GROUP";
-/** Connexions ouvertes en même temps vers le serveur d'envoi */
+const DEFAULT_FROM = "contact@tadilewagroup.com";
+/** Emails envoyés en même temps. Resend accepte 10 demandes par seconde. */
 export const MAIL_CONNECTIONS = 3;
 
-function readConfig() {
-  const { SMTP_HOST: host, SMTP_PORT, SMTP_USER: user, SMTP_PASSWORD: pass, MAIL_FROM } = process.env;
-  if (!host || !user || !pass) return null;
-  return { host, port: Number(SMTP_PORT) || 587, user, pass, from: MAIL_FROM || user };
-}
+const MAX_ATTEMPTS = 3;
+const TIMEOUT_MS = 10_000;
+const MAX_WAIT_MS = 5_000;
 
-export const isMailConfigured = () => readConfig() !== null;
+const apiKey = () => process.env.RESEND_API_KEY?.trim();
+
+export const isMailConfigured = () => Boolean(apiKey());
 
 export type OutgoingMail = {
   to: string;
@@ -26,73 +29,116 @@ export type OutgoingMail = {
   attachments?: { filename: string; content: Buffer; cid: string; contentType: string }[];
 };
 
-/** Refus du serveur d'envoi, expliqué pour l'admin */
-export class MailError extends Error {}
-
-/** Ouvre la connexion et la vérifie. À refermer avec `close()`. */
-export async function openMailer() {
-  const config = readConfig();
-  if (!config) throw new MailError("L'envoi d'emails n'est pas encore configuré.");
-
-  const transport = createTransport({
-    pool: true,
-    maxConnections: MAIL_CONNECTIONS,
-    host: config.host,
-    port: config.port,
-    secure: config.port === 465,
-    // Le mot de passe ne part jamais en clair (sauf vers une messagerie de test sur cet ordinateur)
-    requireTLS: config.host !== "localhost",
-    auth: { user: config.user, pass: config.pass },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 30_000,
-    disableFileAccess: true,
-    disableUrlAccess: true,
-  });
-
-  try {
-    await transport.verify();
-  } catch (error) {
-    transport.close();
-    console.error("[mail] connexion impossible :", describeMailError(error));
-    throw new MailError(
-      readError(error).code === "EAUTH"
-        ? "La messagerie refuse la connexion : vérifiez SMTP_USER et SMTP_PASSWORD."
-        : "Serveur d'envoi injoignable : vérifiez la connexion internet, SMTP_HOST et SMTP_PORT.",
-    );
-  }
-
-  return {
-    send: (mail: OutgoingMail) =>
-      transport.sendMail({ ...mail, from: { name: SENDER_NAME, address: config.from } }),
-    close: () => transport.close(),
-  };
-}
-
-export type Mailer = Awaited<ReturnType<typeof openMailer>>;
-
-function readError(error: unknown) {
-  return (error ?? {}) as { code?: string; command?: string; response?: string; responseCode?: number; permanent?: boolean };
-}
-
-/** Pour les journaux : le message complet contient l'adresse du destinataire. */
-export function describeMailError(error: unknown) {
-  const { code, command, responseCode } = readError(error);
-  return [code, command, responseCode].filter(Boolean).join(" ") || "erreur inconnue";
-}
-
-const LIMIT_REACHED = /\b[45]\.4\.5\b|sending (limit|quota)|emails? per (hour|day)|rate limit|too many (messages|emails)/i;
-
 /**
  * Pourquoi un email n'est pas parti.
  * - « adresse » : seul ce destinataire est en cause ;
- * - « limite » : la messagerie n'accepte plus d'envoi pour le moment ;
+ * - « arret » : aucun email ne peut partir pour le moment (limite atteinte, réglage à corriger) ;
  * - « autre » : refus ou coupure, qui peut toucher aussi les suivants.
  */
-export function readFailure(error: unknown): { kind: "adresse" | "limite" | "autre"; reason: string } {
-  const { command, response = "", responseCode, permanent } = readError(error);
-  if (!responseCode) return { kind: "autre", reason: "Connexion coupée pendant l'envoi : le message est peut-être arrivé." };
-  if (LIMIT_REACHED.test(response)) return { kind: "limite", reason: "Limite d'envoi de la messagerie atteinte." };
-  if (command === "RCPT TO" && permanent) return { kind: "adresse", reason: "Adresse refusée : elle n'existe pas ou n'existe plus." };
-  return { kind: "autre", reason: `Message refusé par le serveur d'envoi (code ${responseCode}).` };
+export type MailFailure = "adresse" | "arret" | "autre";
+
+export class MailError extends Error {
+  /**
+   * `reason` s'affiche dans l'admin. `log` va dans les journaux : jamais le message de Resend, qui peut
+   * contenir l'adresse du destinataire.
+   */
+  constructor(
+    readonly kind: MailFailure,
+    readonly reason: string,
+    log: string,
+  ) {
+    super(log);
+  }
+}
+
+/** Envoie un email. Lève une MailError s'il n'est pas parti. */
+export async function sendMail({ to, replyTo, subject, html, text, headers, attachments }: OutgoingMail) {
+  const key = apiKey();
+  if (!key) throw new MailError("arret", "L'envoi d'emails n'est pas encore configuré.", "RESEND_API_KEY manquante");
+
+  const request = {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      "User-Agent": "tadi-lewa-group/1.0",
+      // La même à chaque nouvel essai : Resend n'envoie l'email qu'une fois
+      "Idempotency-Key": randomUUID(),
+    },
+    body: JSON.stringify({
+      from: `${SENDER_NAME} <${process.env.MAIL_FROM?.trim() || DEFAULT_FROM}>`,
+      to,
+      reply_to: replyTo,
+      subject,
+      html,
+      text,
+      headers,
+      attachments: attachments?.map(({ filename, content, cid, contentType }) => ({
+        filename,
+        content: content.toString("base64"),
+        content_id: cid,
+        content_type: contentType,
+      })),
+    }),
+  };
+
+  for (let attempt = 1; ; attempt++) {
+    const result = await post(request);
+    if (result === "envoyé") return;
+    if (!result.retryAfter || attempt === MAX_ATTEMPTS) throw result.error;
+    await new Promise((resolve) => setTimeout(resolve, result.retryAfter));
+  }
+}
+
+/** `retryAfter` : attente en millisecondes avant un nouvel essai, si l'erreur est passagère */
+type Refusal = { error: MailError; retryAfter?: number };
+
+async function post(request: RequestInit): Promise<"envoyé" | Refusal> {
+  let response: Response;
+  try {
+    response = await fetch(API_URL, { ...request, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch (error) {
+    const log = error instanceof Error ? error.name : "erreur inconnue";
+    return {
+      error: new MailError("autre", "Connexion coupée pendant l'envoi : le message est peut-être arrivé.", log),
+      retryAfter: 1_000,
+    };
+  }
+  if (response.ok) return "envoyé";
+
+  const { name = "", message = "" } = ((await response.json().catch(() => null)) ?? {}) as {
+    name?: string;
+    message?: string;
+  };
+  const error = readRefusal(response.status, name, message);
+  const passing = response.status >= 500 || name === "rate_limit_exceeded" || name === "concurrent_idempotent_requests";
+  if (!passing) return { error };
+  const seconds = Number(response.headers.get("retry-after")) || 1;
+  return { error, retryAfter: Math.min(seconds * 1_000, MAX_WAIT_MS) };
+}
+
+// https://resend.com/docs/api-reference/errors
+function readRefusal(status: number, name: string, message: string) {
+  const log = `${status} ${name}`.trim();
+  if (name === "daily_quota_exceeded") return new MailError("arret", "Limite d'envoi du jour atteinte chez Resend.", log);
+  if (name === "monthly_quota_exceeded") return new MailError("arret", "Limite d'envoi du mois atteinte chez Resend.", log);
+  if (status === 401 || status === 403 || /api key/i.test(message)) {
+    return new MailError("arret", "Resend refuse l'envoi : vérifiez RESEND_API_KEY et le domaine dans Resend.", log);
+  }
+  if ((status === 400 || status === 422) && /`to`/.test(message)) {
+    return new MailError("adresse", "Adresse refusée : elle n'est pas valable.", log);
+  }
+  return new MailError("autre", `Message refusé par le service d'envoi (code ${status}).`, log);
+}
+
+/** Pour les journaux, sans donnée personnelle */
+export function describeMailError(error: unknown) {
+  if (error instanceof MailError) return error.message;
+  return error instanceof Error ? error.name : "erreur inconnue";
+}
+
+/** Pour l'admin : ce qui s'est passé, et si les envois suivants sont touchés */
+export function readFailure(error: unknown): { kind: MailFailure; reason: string } {
+  if (error instanceof MailError) return error;
+  return { kind: "autre", reason: "Message non envoyé." };
 }
